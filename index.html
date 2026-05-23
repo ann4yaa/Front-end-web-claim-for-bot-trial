@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nayTrade </title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/chart.js" defer></script>
+    <style>
+        /* Additional styles for professional upgrade */
+
+        /* Professional Navigation */
+        .professional-nav {
+            background: rgba(5, 5, 16, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .professional-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* PERBAIKAN: Logo Trading Chart */
+        .logo-symbol {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #0088ff, #00ffff);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-symbol::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 14px;
+            background: transparent;
+            border-bottom: 2px solid white;
+            border-left: 2px solid white;
+            border-radius: 2px;
+            transform: rotate(-45deg);
+            top: 8px;
+            left: 8px;
+        }
+
+        .logo-symbol::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            bottom: 10px;
+            right: 8px;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu-pro {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link-pro {
+            color: #b0b0d0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-link-pro:hover {
+            color: #00ffff;
+        }
+
+        .nav-link-pro::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #0088ff, #00ffff);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link-pro:hover::after {
+            width: 100%;
+        }
+
+        .trial-btn {
+            background: linear-gradient(135deg, #0088ff, #00ffff);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 20px rgba(0, 136, 255, 0.3);
+        }
+
+        .trial-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 136, 255, 0.4);
+        }
+
+        /* Professional Hero Section */
+        .hero-pro {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #050510 0%, #0a0a1a 50%, #0a1525 100%);
+        }
+
+        .hero-pro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(0, 136, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 255, 255, 0.05) 0%, transparent 50%);
+        }
+
+        .hero-content-pro {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text-pro h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle-pro {
+            font-size: 1.25rem;
+            color: #b0b0d0;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-badge-pro {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 170, 0, 0.1);
+            color: #ffaa00;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 170, 0, 0.2);
+        }
+
+        .hero-actions-pro {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn-hero-primary {
+            background: linear-gradient(135deg, #0088ff, #00ffff);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 25px rgba(0, 136, 255, 0.3);
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(0, 136, 255, 0.4);
+        }
+
+        .btn-hero-secondary {
+            background: transparent;
+            color: #0088ff;
+            border: 2px solid #0088ff;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-hero-secondary:hover {
+            background: rgba(0, 136, 255, 0.1);
+            border-color: #00ffff;
+            color: #00ffff;
+        }
+
+        .hero-stats-pro {
+            display: flex;
+            gap: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item-pro {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number-pro {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0088ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label-pro {
+            font-size: 0.9rem;
+            color: #b0b0d0;
+        }
+
+        /* Professional Trading Chart Styles - DIPERBAIKI */
+        .bot-visualization-pro {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-container-pro {
+            width: 100%;
+            height: 400px;
+            background: rgba(5, 5, 16, 0.95);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+            animation: chartAppear 1s ease-out;
+        }
+
+        .trading-chart-pro {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-rows: 1fr 30px;
+            gap: 15px;
+        }
+
+        /* Chart Grid */
+        .chart-grid-pro {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .grid-line-pro {
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Candlestick Chart */
+        .candlestick-container-pro {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .candlesticks-pro {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            padding: 0 10px;
+        }
+
+        .candlestick-pro {
+            flex: 1;
+            position: relative;
+            min-width: 8px;
+            max-width: 14px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .candlestick-pro.green {
+            background: linear-gradient(to top, rgba(0, 255, 136, 0.9), rgba(0, 255, 136, 0.4));
+            border: 1px solid rgba(0, 255, 136, 0.8);
+        }
+
+        .candlestick-pro.red {
+            background: linear-gradient(to top, rgba(255, 85, 85, 0.9), rgba(255, 85, 85, 0.4));
+            border: 1px solid rgba(255, 85, 85, 0.8);
+        }
+
+        .candlestick-pro .wick {
+            position: absolute;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.6);
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 100%;
+        }
+
+        /* Price Indicators */
+        .price-indicators-pro {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 30px;
+            pointer-events: none;
+        }
+
+        .indicator-line-pro {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .indicator-line-pro.support {
+            background: rgba(0, 255, 136, 0.3);
+        }
+
+        .indicator-line-pro.resistance {
+            background: rgba(255, 85, 85, 0.3);
+        }
+
+        .price-label-pro {
+            position: absolute;
+            right: 0;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Volume Bars */
+        .volume-container-pro {
+            height: 30px;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            padding: 0 10px;
+        }
+
+        .volume-bar-pro {
+            flex: 1;
+            background: linear-gradient(to top, rgba(0, 136, 255, 0.7), rgba(0, 136, 255, 0.3));
+            border-radius: 2px;
+            min-height: 2px;
+            transition: height 0.3s ease;
+        }
+
+        /* Time Scale */
+        .time-scale-pro {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+            margin-top: 5px;
+        }
+
+        .time-scale-pro span {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* PERBAIKAN: Chart Overlay - LEBIH KECIL LAGI */
+        .chart-overlay-pro {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(5, 5, 16, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            gap: 12px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            max-width: 320px;
+            font-size: 0.85rem;
+        }
+
+        .overlay-item-pro {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 70px;
+        }
+
+        .overlay-label-pro {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .overlay-value-pro {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* PERBAIKAN: AI Indicator - DINAIKKAN dan lebih kecil */
+        .ai-indicator-pro {
+            position: absolute;
+            bottom: 45px;
+            /* DINAIKKAN dari 15px agar tidak menutupi time scale */
+            right: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(5, 5, 16, 0.9);
+            border: 1px solid rgba(0, 136, 255, 0.3);
+            border-radius: 14px;
+            padding: 5px 10px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 3px 10px rgba(0, 136, 255, 0.15);
+            z-index: 10;
+            max-width: 180px;
+        }
+
+        .ai-pulse-pro {
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(135deg, #0088ff, #00ffff);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            flex-shrink: 0;
+        }
+
+        .ai-label-pro {
+            color: #00ffff;
+            font-size: 0.7rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ai-label-pro i {
+            font-size: 0.75rem;
+        }
+
+        /* Moving Average Lines */
+        .moving-average-pro {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 30px;
+            pointer-events: none;
+        }
+
+        .ma-line-pro {
+            position: absolute;
+            height: 2px;
+            border-radius: 1px;
+        }
+
+        .ma-line-pro.sma {
+            background: rgba(255, 170, 0, 0.8);
+            width: 80%;
+            top: 40%;
+            left: 10%;
+            animation: maFloat 8s ease-in-out infinite;
+        }
+
+        .ma-line-pro.ema {
+            background: rgba(0, 255, 255, 0.8);
+            width: 70%;
+            top: 60%;
+            left: 15%;
+            animation: maFloat 10s ease-in-out infinite 1s;
+        }
+
+        /* Chart Tools */
+        .chart-tools-pro {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .chart-tool-btn-pro {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .chart-tool-btn-pro:hover {
+            background: rgba(0, 136, 255, 0.3);
+            border-color: #0088ff;
+            transform: translateY(-2px);
+        }
+
+        /* PERBAIKAN: Chart Legend - DIKECILKAN */
+        .chart-legend-pro {
+            position: absolute;
+            bottom: 60px;
+            left: 15px;
+            background: rgba(5, 5, 16, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 6px 10px;
+            display: flex;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .legend-item-pro {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .legend-color-pro {
+            width: 10px;
+            height: 2px;
+            border-radius: 1px;
+        }
+
+        .legend-color-pro.sma {
+            background: #ffaa00;
+        }
+
+        .legend-color-pro.ema {
+            background: #00ffff;
+        }
+
+        /* Animations for Chart */
+        @keyframes chartAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes maFloat {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(20px);
+            }
+        }
+
+        /* Animasi pulse yang lebih halus untuk indikator kecil */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 136, 255, 0.7);
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            70% {
+                box-shadow: 0 0 0 6px rgba(0, 136, 255, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 136, 255, 0);
+                transform: scale(1);
+            }
+        }
+
+        /* NEW: Professional Features Section - 4 Column Grid */
+        .features-section-pro {
+            padding: 6rem 2rem;
+            background: #0a0a1a;
+        }
+
+        .section-title-pro {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle-pro {
+            text-align: center;
+            color: #b0b0d0;
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+        }
+
+        .features-grid-pro {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card-pro {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 2.5rem 1.75rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 320px;
+        }
+
+        .feature-card-pro:hover {
+            transform: translateY(-8px);
+            border-color: #0088ff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card-pro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #0088ff, #00ffff);
+        }
+
+        .feature-icon-pro {
+            font-size: 2.5rem;
+            color: #00ffff;
+            margin-bottom: 1.5rem;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 136, 255, 0.1);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 136, 255, 0.2);
+        }
+
+        .feature-title-pro {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+            line-height: 1.3;
+        }
+
+        .feature-description-pro {
+            color: #b0b0d0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .feature-tags-pro {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .feature-tag {
+            background: rgba(0, 136, 255, 0.1);
+            color: #0088ff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 136, 255, 0.2);
+            font-weight: 500;
+        }
+
+        /* NEW: Alternate feature styling for better 4-column layout */
+        .feature-card-pro:nth-child(1) .feature-icon-pro {
+            background: rgba(0, 136, 255, 0.1);
+            border-color: rgba(0, 136, 255, 0.3);
+        }
+
+        .feature-card-pro:nth-child(2) .feature-icon-pro {
+            background: rgba(255, 170, 0, 0.1);
+            border-color: rgba(255, 170, 0, 0.3);
+            color: #ffaa00;
+        }
+
+        .feature-card-pro:nth-child(3) .feature-icon-pro {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: rgba(0, 255, 136, 0.3);
+            color: #00ff88;
+        }
+
+        .feature-card-pro:nth-child(4) .feature-icon-pro {
+            background: rgba(255, 85, 255, 0.1);
+            border-color: rgba(255, 85, 255, 0.3);
+            color: #ff55ff;
+        }
+
+        /* PERBAIKAN: How It Works Section */
+        .how-it-works-pro {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #050510 0%, #0a0a1a 100%);
+        }
+
+        .steps-container-pro {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .step-item-pro {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .step-item-pro:hover {
+            border-color: #0088ff;
+            transform: translateX(10px);
+        }
+
+        .step-number-pro {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #0088ff, #00ffff);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content-pro {
+            flex: 1;
+        }
+
+        .step-content-pro h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: white;
+        }
+
+        .step-content-pro p {
+            color: #b0b0d0;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .step-note-pro {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffaa00;
+            font-size: 0.9rem;
+        }
+
+        /* PERBAIKAN: Risk Disclosure Section */
+        .risk-disclosure-pro {
+            padding: 6rem 2rem;
+            background: #0a0a1a;
+        }
+
+        .risk-content-pro {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 170, 0, 0.08);
+            border: 1px solid rgba(255, 170, 0, 0.2);
+            border-radius: 16px;
+            padding: 3rem;
+        }
+
+        .risk-header-pro {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .risk-icon-pro {
+            font-size: 2.5rem;
+            color: #ffaa00;
+        }
+
+        .risk-header-pro h2 {
+            font-size: 2rem;
+            color: #ffaa00;
+        }
+
+        .risk-points-pro {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .risk-point-pro {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .risk-point-pro i {
+            color: #ffaa00;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .risk-point-pro p {
+            color: #b0b0d0;
+            line-height: 1.6;
+        }
+
+        .risk-warning-pro {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 85, 85, 0.08);
+            border: 1px solid rgba(255, 85, 85, 0.2);
+            border-radius: 12px;
+            color: #ff5555;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* PERBAIKAN: Documentation Section dengan Video */
+        .documentation-section-pro {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #050510 0%, #0a0a1a 100%);
+        }
+
+        .documentation-content-pro {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .video-container-pro {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-container-pro video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+        }
+
+        .video-controls-pro {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-container-pro:hover .video-controls-pro {
+            opacity: 1;
+        }
+
+        .play-btn-pro {
+            background: linear-gradient(135deg, #0088ff, #00ffff);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn-pro:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 136, 255, 0.5);
+        }
+
+        .video-time-pro {
+            color: white;
+            font-size: 0.9rem;
+            font-family: monospace;
+        }
+
+        .video-progress-pro {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .video-progress-filled-pro {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #0088ff, #00ffff);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .volume-control-pro {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+        }
+
+        .video-placeholder-pro {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0088ff, #00ffff);
+            color: white;
+            gap: 1rem;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-placeholder-pro.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .video-placeholder-pro i {
+            font-size: 3rem;
+        }
+
+        .video-placeholder-pro p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .documentation-notes-pro {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .doc-note-pro {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #b0b0d0;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .doc-note-pro i {
+            color: #0088ff;
+        }
+
+        /* Professional CTA Section */
+        .cta-section-pro {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #050510 0%, #0a0a1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section-pro::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 136, 255, 0.05) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        .cta-card-pro {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 4rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(20px);
+        }
+
+        .cta-card-pro h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-card-pro p {
+            font-size: 1.1rem;
+            color: #b0b0d0;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-actions-pro {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-notes-pro {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-note-pro {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #b0b0d0;
+            font-size: 0.95rem;
+        }
+
+        .cta-note-pro i {
+            color: #ffaa00;
+        }
+
+        /* Professional Footer - DIPERBAIKI: Hanya bagian penting */
+        .footer-pro {
+            background: #050510;
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-grid-pro {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-section-pro h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section-pro ul {
+            list-style: none;
+        }
+
+        .footer-section-pro li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section-pro li,
+        .footer-section-pro li a {
+            color: #b0b0d0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section-pro li a:hover {
+            color: #00ffff;
+        }
+
+        .footer-section-pro li i {
+            width: 16px;
+            color: #0088ff;
+        }
+
+        .footer-bottom-pro {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #8888aa;
+            font-size: 0.9rem;
+        }
+
+        .footer-logo-pro {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-pro .logo-symbol {
+            width: 32px;
+            height: 32px;
+        }
+
+        .footer-logo-pro .logo-text {
+            font-size: 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes rotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes rotateReverse {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(-360deg);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* PERBAIKAN: Responsive untuk ukuran lebih kecil */
+        @media (max-width: 768px) {
+            .chart-overlay-pro {
+                flex-direction: row;
+                gap: 10px;
+                padding: 8px 10px;
+                top: 10px;
+                left: 10px;
+                right: 10px;
+                justify-content: space-between;
+            }
+
+            .overlay-item-pro {
+                min-width: auto;
+                flex: 1;
+                text-align: center;
+            }
+
+            .overlay-label-pro {
+                font-size: 0.7rem;
+            }
+
+            .overlay-value-pro {
+                font-size: 0.9rem;
+            }
+
+            .ai-indicator-pro {
+                bottom: 10px;
+                right: 10px;
+                padding: 5px 8px;
+                max-width: 160px;
+            }
+
+            .ai-label-pro {
+                font-size: 0.65rem;
+            }
+
+            .ai-pulse-pro {
+                width: 6px;
+                height: 6px;
+            }
+
+            .chart-legend-pro {
+                bottom: 50px;
+                left: 10px;
+                padding: 5px 8px;
+                gap: 8px;
+            }
+
+            .legend-item-pro {
+                font-size: 0.65rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chart-overlay-pro {
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .overlay-item-pro {
+                min-width: calc(33.333% - 10px);
+            }
+
+            .ai-indicator-pro {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                margin: 10px auto;
+                width: fit-content;
+                max-width: 180px;
+            }
+
+            .chart-legend-pro {
+                bottom: 40px;
+                left: 10px;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .features-grid-pro {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .feature-card-pro {
+                min-height: 300px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content-pro {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 4rem 2rem;
+            }
+
+            .hero-text-pro h1 {
+                font-size: 3rem;
+            }
+
+            .hero-stats-pro {
+                justify-content: center;
+            }
+
+            .bot-visualization-pro {
+                height: 300px;
+                margin-top: 2rem;
+            }
+
+            .chart-container-pro {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu-pro {
+                display: none;
+            }
+
+            .hero-text-pro h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-actions-pro {
+                flex-direction: column;
+            }
+
+            .hero-stats-pro {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .features-grid-pro {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .feature-card-pro {
+                min-height: auto;
+                padding: 2rem 1.5rem;
+            }
+
+            .step-item-pro {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cta-card-pro {
+                padding: 3rem 2rem;
+            }
+
+            .cta-card-pro h2 {
+                font-size: 2rem;
+            }
+
+            .cta-actions-pro {
+                flex-direction: column;
+            }
+
+            .documentation-notes-pro {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text-pro h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle-pro {
+                font-size: 1.1rem;
+            }
+
+            .section-title-pro {
+                font-size: 2rem;
+            }
+
+            .feature-card-pro {
+                padding: 1.75rem 1.25rem;
+            }
+
+            .footer-grid-pro {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-container-pro {
+                height: 300px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Warning -->
+    <div id="mobile-warning" class="mobile-warning" style="display: none;">
+        <div class="warning-content glass-card">
+            <div class="warning-icon-large">
+                <i class="fas fa-desktop"></i>
+            </div>
+            <h2>Desktop Experience Required</h2>
+            <p>nayTrade bot is optimized for desktop/laptop computers to ensure proper trading execution.</p>
+            <button class="btn-primary" onclick="location.reload()">
+                <i class="fas fa-redo"></i> I'm Using Desktop
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation - DIPERBAIKI: Logo dan link navigation -->
+    <nav class="navbar professional-nav">
+        <div class="nav-container">
+            <div class="professional-logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                    <div
+                        style="width: 45px; height: 45px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span style="font-size: 2rem; font-weight: 800; letter-spacing: -1px; color: white;">nay<span
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Trade</span></span>
+                </a>
+            </div>
+            <div class="nav-menu-pro">
+                <a href="#features" class="nav-link-pro">Features</a>
+                <a href="#how-it-works" class="nav-link-pro">How It Works</a>
+                <a href="#risk-disclosure" class="nav-link-pro">Risk Disclosure</a>
+                <a href="#documentation" class="nav-link-pro">Documentation</a>
+                <a href="login.html" class="nav-link-pro">Login</a>
+                <a href="login.html" class="trial-btn">
+                    <i class="fas fa-rocket"></i> Start Free Trial
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - DIPERBAIKI dengan Trading Chart -->
+    <section class="hero-pro">
+        <div class="falling-currencies" id="fallingCurrencies"></div>
+
+        <div class="hero-content-pro">
+            <div class="hero-text-pro">
+                <div class="hero-badge-pro">
+                    <i class="fas fa-bolt"></i>
+                    AI-Powered Trading Assistant
+                </div>
+                <h1>Professional Trading Solution</h1>
+                <p class="hero-subtitle-pro">
+                    Designed for serious traders who understand risk. AI-driven execution with swing trading strategy
+                    and advanced risk management focus.
+                </p>
+
+                <div class="hero-actions-pro">
+                    <a href="login.html" class="btn-hero-primary">
+                        <i class="fas fa-play-circle"></i> Start 7-Day Free Trial
+                    </a>
+                    <a href="#how-it-works" class="btn-hero-secondary">
+                        <i class="fas fa-info-circle"></i> See How It Works
+                    </a>
+                </div>
+
+                <div class="hero-stats-pro">
+                    <div class="stat-item-pro">
+                        <div class="stat-number-pro">1</div>
+                        <div class="stat-label-pro">Device Per Trial</div>
+                    </div>
+                    <div class="stat-item-pro">
+                        <div class="stat-number-pro">7</div>
+                        <div class="stat-label-pro">Days Free</div>
+                    </div>
+                    <div class="stat-item-pro">
+                        <div class="stat-number-pro">24/7</div>
+                        <div class="stat-label-pro">Monitoring</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GANTI dengan Trading Chart Profesional -->
+            <div class="bot-visualization-pro">
+                <div class="chart-container-pro">
+                    <div class="chart-tools-pro">
+                        <button class="chart-tool-btn-pro" data-tool="timeframe" title="Timeframe">
+                            <i class="fas fa-clock"></i> 1D
+                        </button>
+                        <button class="chart-tool-btn-pro" data-tool="indicators" title="Show Indicators">
+                            <i class="fas fa-chart-line"></i>
+                        </button>
+                        <button class="chart-tool-btn-pro" data-tool="tools" title="Drawing Tools">
+                            <i class="fas fa-pencil-alt"></i>
+                        </button>
+                        <button class="chart-tool-btn-pro" data-tool="reset" title="Reset Chart">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button class="chart-tool-btn-pro" data-tool="fullscreen" title="Fullscreen">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+
+                    <!-- PERBAIKAN: Chart Overlay yang lebih kecil -->
+                    <div class="chart-overlay-pro">
+                        <div class="overlay-item-pro">
+                            <span class="overlay-label-pro">BTC/USD</span>
+                            <span class="overlay-value-pro">$68,420.50</span>
+                        </div>
+                        <div class="overlay-item-pro">
+                            <span class="overlay-label-pro">24h Change</span>
+                            <span class="overlay-value-pro positive">+3.45%</span>
+                        </div>
+                        <div class="overlay-item-pro">
+                            <span class="overlay-label-pro">Volume</span>
+                            <span class="overlay-value-pro">$42.8B</span>
+                        </div>
+                    </div>
+
+                    <!-- PERBAIKAN: Chart Legend yang lebih kecil -->
+                    <div class="chart-legend-pro">
+                        <div class="legend-item-pro">
+                            <div class="legend-color-pro sma"></div>
+                            <span>SMA (20)</span>
+                        </div>
+                        <div class="legend-item-pro">
+                            <div class="legend-color-pro ema"></div>
+                            <span>EMA (50)</span>
+                        </div>
+                        <div class="legend-item-pro">
+                            <div class="legend-color-pro" style="background: rgba(0, 136, 255, 0.8);"></div>
+                            <span>Volume</span>
+                        </div>
+                    </div>
+
+                    <div class="trading-chart-pro">
+                        <!-- Price Indicators Lines -->
+                        <div class="price-indicators-pro">
+                            <div class="indicator-line-pro support" style="top: 25%;">
+                                <span class="price-label-pro">Support $66,200</span>
+                            </div>
+                            <div class="indicator-line-pro current" style="top: 50%;">
+                                <span class="price-label-pro">Current $68,420</span>
+                            </div>
+                            <div class="indicator-line-pro resistance" style="top: 75%;">
+                                <span class="price-label-pro">Resistance $70,800</span>
+                            </div>
+                        </div>
+
+                        <!-- Moving Average Lines -->
+                        <div class="moving-average-pro">
+                            <div class="ma-line-pro sma" style="top: 45%;"></div>
+                            <div class="ma-line-pro ema" style="top: 60%;"></div>
+                        </div>
+
+                        <!-- Candlestick Chart Area -->
+                        <div class="candlestick-container-pro">
+                            <!-- Grid Lines -->
+                            <div class="chart-grid-pro">
+                                <div class="grid-line-pro"></div>
+                                <div class="grid-line-pro"></div>
+                                <div class="grid-line-pro"></div>
+                                <div class="grid-line-pro"></div>
+                                <div class="grid-line-pro"></div>
+                            </div>
+
+                            <!-- Candlesticks will be generated here by JavaScript -->
+                            <div class="candlesticks-pro" id="candlesticks"></div>
+                        </div>
+
+                        <!-- Volume Bars -->
+                        <div class="volume-container-pro" id="volumeBars"></div>
+
+                        <!-- Time Scale -->
+                        <div class="time-scale-pro">
+                            <span>09:30</span>
+                            <span>11:00</span>
+                            <span>12:30</span>
+                            <span>14:00</span>
+                            <span>15:30</span>
+                            <span>17:00</span>
+                        </div>
+
+                        <!-- PERBAIKAN: AI Indicator yang lebih kecil dan rapi -->
+                        <div class="ai-indicator-pro">
+                            <div class="ai-pulse-pro"></div>
+                            <div class="ai-label-pro">
+                                <i class="fas fa-brain"></i>
+                                AI Market Analysis
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section-pro">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title-pro">Core Features</h2>
+                <p class="section-subtitle-pro">Everything you need for disciplined trading</p>
+            </div>
+
+            <div class="features-grid-pro">
+                <div class="feature-card-pro">
+                    <div class="feature-icon-pro">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="feature-title-pro">AI-Driven Execution</h3>
+                    <p class="feature-description-pro">
+                        Intelligent automation of swing trading strategies with real-time market analysis and adaptive
+                        parameters.
+                    </p>
+                    <div class="feature-tags-pro">
+                        <span class="feature-tag">24/7 Monitoring</span>
+                        <span class="feature-tag">Auto Execution</span>
+                    </div>
+                </div>
+
+                <div class="feature-card-pro">
+                    <div class="feature-icon-pro">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title-pro">Risk Management Focus</h3>
+                    <p class="feature-description-pro">
+                        Full transparency about trading risks with built-in stop-loss and position sizing controls for
+                        capital protection.
+                    </p>
+                    <div class="feature-tags-pro">
+                        <span class="feature-tag">Stop-Loss</span>
+                        <span class="feature-tag">Risk Controls</span>
+                    </div>
+                </div>
+
+                <div class="feature-card-pro">
+                    <div class="feature-icon-pro">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title-pro">Swing Trading Strategy</h3>
+                    <p class="feature-description-pro">
+                        Captures price movements over days to weeks, avoiding intraday noise. Perfect for traders with
+                        other commitments.
+                    </p>
+                    <div class="feature-tags-pro">
+                        <span class="feature-tag">Multi-Day</span>
+                        <span class="feature-tag">Trend Following</span>
+                    </div>
+                </div>
+
+                <div class="feature-card-pro">
+                    <div class="feature-icon-pro">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="feature-title-pro">Capital Protection Tools</h3>
+                    <p class="feature-description-pro">
+                        Advanced position sizing algorithms and portfolio management tools to help protect and grow your
+                        trading capital.
+                    </p>
+                    <div class="feature-tags-pro">
+                        <span class="feature-tag">Position Sizing</span>
+                        <span class="feature-tag">Portfolio Management</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERBAIKAN: How It Works Section -->
+    <section id="how-it-works" class="how-it-works-pro">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title-pro">How It Works</h2>
+                <p class="section-subtitle-pro">Simple setup, professional results</p>
+            </div>
+
+            <div class="steps-container-pro">
+                <div class="step-item-pro">
+                    <div class="step-number-pro">1</div>
+                    <div class="step-content-pro">
+                        <h3>Claim Trial</h3>
+                        <p>One-time 7-day trial per device. Desktop/laptop only for optimal performance.</p>
+                        <div class="step-note-pro">
+                            <i class="fas fa-info-circle"></i> 1 device = 1 trial forever
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item-pro">
+                    <div class="step-number-pro">2</div>
+                    <div class="step-content-pro">
+                        <h3>Download Bot</h3>
+                        <p>Get the complete Python bot package with MetaTrader 5 integration and configuration files.
+                        </p>
+                        <div class="step-note-pro">
+                            <i class="fas fa-info-circle"></i> One-time download only
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item-pro">
+                    <div class="step-number-pro">3</div>
+                    <div class="step-content-pro">
+                        <h3>Configure Settings</h3>
+                        <p>Set up your trading account details and risk parameters in the simple JSON config file.</p>
+                        <div class="step-note-pro">
+                            <i class="fas fa-info-circle"></i> Customizable risk settings
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item-pro">
+                    <div class="step-number-pro">4</div>
+                    <div class="step-content-pro">
+                        <h3>Execute & Monitor</h3>
+                        <p>Run via CMD/Terminal and monitor performance through detailed logs and real-time console
+                            output.</p>
+                        <div class="step-note-pro">
+                            <i class="fas fa-info-circle"></i> Active supervision recommended
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERBAIKAN: Risk Disclosure Section -->
+    <section id="risk-disclosure" class="risk-disclosure-pro">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title-pro">Risk Management & Disclosure</h2>
+                <p class="section-subtitle-pro">Important information about trading risks</p>
+            </div>
+
+            <div class="risk-content-pro">
+                <div class="risk-header-pro">
+                    <i class="fas fa-exclamation-triangle risk-icon-pro"></i>
+                    <h2>User Responsibility & Risk Awareness</h2>
+                </div>
+
+                <div class="risk-points-pro">
+                    <div class="risk-point-pro">
+                        <i class="fas fa-user-shield"></i>
+                        <p><strong>User Control Required:</strong> The trading bot is an assistant tool only.
+                            All risk management decisions including stop-loss placement, position sizing, and trade
+                            execution timing remain under your control.</p>
+                    </div>
+
+                    <div class="risk-point-pro">
+                        <i class="fas fa-chart-line"></i>
+                        <p><strong>No Profit Guarantees:</strong> Trading involves significant risk of loss.
+                            Past performance is not indicative of future results. The bot executes strategies but
+                            cannot predict market movements.</p>
+                    </div>
+
+                    <div class="risk-point-pro">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <p><strong>Capital at Risk:</strong> Only trade with money you can afford to lose. You
+                            may sustain losses exceeding your initial investment. Market conditions can change
+                            rapidly and unpredictably.</p>
+                    </div>
+
+                    <div class="risk-point-pro">
+                        <i class="fas fa-eye"></i>
+                        <p><strong>Active Monitoring Needed:</strong> While the bot automates execution, you
+                            must actively monitor performance, adjust settings as needed, and be prepared to
+                            intervene manually when necessary.</p>
+                    </div>
+                </div>
+
+                <div class="risk-warning-pro">
+                    <i class="fas fa-exclamation-circle"></i>
+                    By using nayTrade, you acknowledge full responsibility for all trading decisions and accept
+                    all associated risks.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERBAIKAN: Documentation Section dengan VIDEO -->
+    <section id="documentation" class="documentation-section-pro">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title-pro">Documentation & Tutorial</h2>
+                <p class="section-subtitle-pro">Learn how to use the trading bot effectively</p>
+            </div>
+
+            <div class="documentation-content-pro">
+                <div class="video-container-pro">
+                    <!-- Video Tutorial -->
+                    <video id="tutorialVideo" preload="metadata">
+                        <source src="assets/videoTrade.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+
+                    <!-- Video Placeholder (akan hilang saat video diputar) -->
+                    <div class="video-placeholder-pro" id="videoPlaceholder">
+                        <i class="fas fa-play-circle"></i>
+                        <p>Video Tutorial: Trading with nayTrade Bot</p>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">Click to play tutorial video</p>
+                    </div>
+
+                    <!-- Video Controls -->
+                    <div class="video-controls-pro">
+                        <button class="play-btn-pro" id="playPauseBtn">
+                            <i class="fas fa-play" id="playIcon"></i>
+                        </button>
+                        <div class="video-time-pro" id="currentTime">0:00</div>
+                        <div class="video-progress-pro" id="progressBar">
+                            <div class="video-progress-filled-pro" id="progressFilled"></div>
+                        </div>
+                        <div class="video-time-pro" id="durationTime">0:00</div>
+                        <div class="volume-control-pro">
+                            <i class="fas fa-volume-up" id="volumeIcon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="documentation-notes-pro">
+                    <div class="doc-note-pro">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Complete setup guide included</span>
+                    </div>
+                    <div class="doc-note-pro">
+                        <i class="fas fa-code"></i>
+                        <span>Configuration examples provided</span>
+                    </div>
+                    <div class="doc-note-pro">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Troubleshooting section available</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section - TETAP SAMA -->
+    <section class="cta-section-pro">
+        <div class="cta-card-pro">
+            <h2>Ready to Experience AI-Powered Trading?</h2>
+            <p>Start your 7-day free trial today. No credit card required. Desktop installation only.</p>
+
+            <div class="cta-actions-pro">
+                <a href="login.html" class="btn-hero-primary btn-large">
+                    <i class="fas fa-rocket"></i> Start Free Trial
+                </a>
+                <a href="#documentation" class="btn-hero-secondary btn-large">
+                    <i class="fas fa-book"></i> Watch Tutorial
+                </a>
+            </div>
+
+            <div class="cta-notes-pro">
+                <div class="cta-note-pro">
+                    <i class="fas fa-lock"></i>
+                    <span>1 device limit • Desktop only</span>
+                </div>
+                <div class="cta-note-pro">
+                    <i class="fas fa-clock"></i>
+                    <span>7-day trial • No auto-renewal</span>
+                </div>
+                <div class="cta-note-pro">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Capital Protection Tools</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - DIPERBAIKI: Hanya bagian penting -->
+    <footer class="footer-pro">
+        <div class="footer-grid-pro">
+            <div class="footer-section-pro">
+                <div class="footer-logo-pro">
+                    <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                        <div
+                            style="width: 45px; height: 45px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span style="font-size: 2rem; font-weight: 800; letter-spacing: -1px; color: white;">nay<span
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Trade</span></span>
+                    </a>
+                </div>
+                <p style="color: #b0b0d0; margin-bottom: 1.5rem; font-size: 0.95rem;">
+                    AI Trading Bot Assistant
+                </p>
+            </div>
+
+            <div class="footer-section-pro">
+                <h3>Technology</h3>
+                <ul>
+                    <li><i class="fas fa-code"></i> Python 3.9+</li>
+                    <li><i class="fas fa-chart-bar"></i> MetaTrader 5 API</li>
+                    <li><i class="fas fa-desktop"></i> Desktop Execution</li>
+                    <li><i class="fas fa-brain"></i> Machine Learning</li>
+                </ul>
+            </div>
+
+            <div class="footer-section-pro">
+                <h3>Important Links</h3>
+                <ul>
+                    <li><a href="#risk-disclosure"><i class="fas fa-exclamation-triangle"></i> Risk
+                            Disclosure</a></li>
+                    <li><a href="#documentation"><i class="fas fa-book"></i> Documentation</a></li>
+                    <li><a href="https://www.metatrader5.com" target="_blank"><i class="fas fa-external-link-alt"></i>
+                            MetaTrader 5</a></li>
+                    <li><a href="https://www.python.org" target="_blank"><i class="fas fa-external-link-alt"></i> Python
+                            Official</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section-pro">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#how-it-works"><i class="fas fa-cogs"></i> How It Works</a></li>
+                    <li><a href="#documentation"><i class="fas fa-play-circle"></i> Video Tutorial</a></li>
+                    <li><i class="fas fa-info-circle"></i> Setup Assistance</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-pro">
+            <p>© 2024 nayTrade. This software is for educational purposes only. Not financial advice. Trading
+                involves risk of loss.</p>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">
+                <i class="fas fa-exclamation-circle"></i>
+                This is a demo project. Always conduct your own research before trading.
+            </p>
+        </div>
+    </footer>
+    </footer>
+
+    <script>
+        // Mobile device check
+        function isDesktopDevice() {
+            const userAgent = navigator.userAgent;
+            const mobileKeywords = [
+                'Android', 'webOS', 'iPhone', 'iPad', 'iPod', 'BlackBerry',
+                'Windows Phone', 'Mobile', 'Tablet'
+            ];
+
+            const isMobile = mobileKeywords.some(keyword =>
+                userAgent.indexOf(keyword) > -1
+            );
+
+            const isTablet = /iPad|Android|Tablet/i.test(userAgent);
+            const isSmallScreen = window.innerWidth < 1024;
+
+            return !isMobile && !isTablet && !isSmallScreen;
+        }
+
+        // Create falling currencies
+        function createFallingCurrencies() {
+            const container = document.getElementById('fallingCurrencies');
+            if (!container) return;
+
+            const currencies = ['€', '$', '£', '¥'];
+            const colors = ['#FFD700', '#C0C0C0', '#D4AF37', '#AAA9AD'];
+
+            for (let i = 0; i < 15; i++) {
+                const currency = document.createElement('div');
+                currency.className = 'falling-currency-pro';
+                currency.textContent = currencies[Math.floor(Math.random() * currencies.length)];
+
+                const left = Math.random() * 100;
+                const size = 16 + Math.random() * 12;
+                const delay = Math.random() * 5;
+                const duration = 10 + Math.random() * 10;
+                const opacity = 0.2 + Math.random() * 0.3;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                currency.style.cssText = `
+                    position: fixed;
+                    left: ${left}%;
+                    top: -50px;
+                    font-size: ${size}px;
+                    color: ${color};
+                    opacity: ${opacity};
+                    animation: fall ${duration}s linear ${delay}s infinite;
+                    z-index: 1;
+                    user-select: none;
+                    pointer-events: none;
+                    font-weight: bold;
+                `;
+
+                container.appendChild(currency);
+            }
+        }
+
+        // Add falling animation
+        function addFallingAnimation() {
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fall {
+                    0% {
+                        transform: translateY(0) rotate(0deg);
+                        opacity: 0;
+                    }
+                    10% {
+                        opacity: 0.5;
+                    }
+                    90% {
+                        opacity: 0.5;
+                    }
+                    100% {
+                        transform: translateY(100vh) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Video Player Functionality
+        function initVideoPlayer() {
+            const video = document.getElementById('tutorialVideo');
+            const placeholder = document.getElementById('videoPlaceholder');
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const playIcon = document.getElementById('playIcon');
+            const currentTime = document.getElementById('currentTime');
+            const durationTime = document.getElementById('durationTime');
+            const progressBar = document.getElementById('progressBar');
+            const progressFilled = document.getElementById('progressFilled');
+
+            if (!video) return;
+
+            // Format waktu (detik ke menit:detik)
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }
+
+            // Update waktu video
+            function updateTime() {
+                currentTime.textContent = formatTime(video.currentTime);
+                const progress = (video.currentTime / video.duration) * 100;
+                progressFilled.style.width = `${progress}%`;
+            }
+
+            // Update durasi video saat metadata dimuat
+            video.addEventListener('loadedmetadata', function () {
+                durationTime.textContent = formatTime(video.duration);
+            });
+
+            // Update waktu selama pemutaran
+            video.addEventListener('timeupdate', updateTime);
+
+            // Play/Pause functionality
+            playPauseBtn.addEventListener('click', function () {
+                if (video.paused) {
+                    video.play();
+                    playIcon.className = 'fas fa-pause';
+                    placeholder.classList.add('hidden');
+                } else {
+                    video.pause();
+                    playIcon.className = 'fas fa-play';
+                }
+            });
+
+            // Klik placeholder untuk memulai video
+            placeholder.addEventListener('click', function () {
+                video.play();
+                playIcon.className = 'fas fa-pause';
+                placeholder.classList.add('hidden');
+            });
+
+            // Klik progress bar untuk skip
+            progressBar.addEventListener('click', function (e) {
+                const rect = progressBar.getBoundingClientRect();
+                const pos = (e.clientX - rect.left) / rect.width;
+                video.currentTime = pos * video.duration;
+            });
+
+            // Ketika video selesai
+            video.addEventListener('ended', function () {
+                playIcon.className = 'fas fa-play';
+                placeholder.classList.remove('hidden');
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function (e) {
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+                switch (e.code) {
+                    case 'Space':
+                        e.preventDefault();
+                        if (video.paused) {
+                            video.play();
+                            playIcon.className = 'fas fa-pause';
+                            placeholder.classList.add('hidden');
+                        } else {
+                            video.pause();
+                            playIcon.className = 'fas fa-play';
+                        }
+                        break;
+                    case 'ArrowLeft':
+                        e.preventDefault();
+                        video.currentTime = Math.max(0, video.currentTime - 5);
+                        break;
+                    case 'ArrowRight':
+                        e.preventDefault();
+                        video.currentTime = Math.min(video.duration, video.currentTime + 5);
+                        break;
+                }
+            });
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function () {
+            // Check if desktop
+            if (!isDesktopDevice()) {
+                document.getElementById('mobile-warning').style.display = 'flex';
+            }
+
+            // Create falling currencies
+            addFallingAnimation();
+            createFallingCurrencies();
+
+            // Create more currencies periodically
+            setInterval(() => {
+                const currencies = document.querySelectorAll('.falling-currency-pro');
+                if (currencies.length < 20) {
+                    createFallingCurrencies();
+                }
+            }, 3000);
+
+            // Clean up old currencies
+            setInterval(() => {
+                const currencies = document.querySelectorAll('.falling-currency-pro');
+                if (currencies.length > 25) {
+                    for (let i = 0; i < 5; i++) {
+                        if (currencies[i]) {
+                            currencies[i].remove();
+                        }
+                    }
+                }
+            }, 10000);
+
+            // Smooth scrolling untuk navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Initialize video player
+            initVideoPlayer();
+
+            // Initialize chart tools
+            const toolButtons = document.querySelectorAll('.chart-tool-btn-pro');
+            toolButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const tool = this.getAttribute('data-tool');
+
+                    switch (tool) {
+                        case 'reset':
+                            // Reload page untuk reset chart
+                            location.reload();
+                            break;
+                        case 'timeframe':
+                            // Cycle through timeframes
+                            const timeframes = ['1D', '1W', '1M', '1Y'];
+                            const current = this.textContent;
+                            const currentIndex = timeframes.indexOf(current);
+                            const nextIndex = (currentIndex + 1) % timeframes.length;
+                            this.textContent = timeframes[nextIndex];
+                            break;
+                        case 'indicators':
+                            this.classList.toggle('active');
+                            const indicators = document.querySelector('.chart-legend-pro');
+                            if (indicators) {
+                                indicators.style.display = this.classList.contains('active') ? 'flex' : 'none';
+                            }
+                            break;
+                        case 'fullscreen':
+                            const chartContainer = document.querySelector('.chart-container-pro');
+                            if (chartContainer) {
+                                if (!document.fullscreenElement) {
+                                    chartContainer.requestFullscreen().catch(err => {
+                                        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+                                    });
+                                    this.innerHTML = '<i class="fas fa-compress"></i>';
+                                } else {
+                                    document.exitFullscreen();
+                                    this.innerHTML = '<i class="fas fa-expand"></i>';
+                                }
+                            }
+                            break;
+                    }
+
+                    // Add click effect
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+        });
+
+        // Export functions for device.js
+        window.isDesktopDevice = isDesktopDevice;
+    </script>
+</body>
+
+</html>

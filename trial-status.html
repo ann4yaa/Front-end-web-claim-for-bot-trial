@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trial Status - nayTrade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== BACKGROUND ELEMENTS ===== */
+        .currency-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.3;
+            }
+
+            90% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .dashboard-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+        }
+
+        .bg-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .bg-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* ===== GLASS CARD EFFECTS ===== */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== NAVIGATION ===== */
+        .dashboard-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .bot-head,
+        .bot-body {
+            position: absolute;
+            background: white;
+        }
+
+        .bot-head {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            top: 8px;
+            left: 12px;
+        }
+
+        .bot-body {
+            width: 24px;
+            height: 12px;
+            border-radius: 4px;
+            bottom: 6px;
+            left: 8px;
+        }
+
+        .chart-line {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .line-path {
+            position: absolute;
+            width: 20px;
+            height: 2px;
+            background: white;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        .line-arrow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            color: white;
+            font-size: 8px;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+
+        }
+
+        .user-email {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #f8fafc;
+        }
+
+        .user-status-label {
+            font-size: 0.75rem;
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .nav-link.logout:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .nav-separator {
+            width: 1px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== MAIN LAYOUT ===== */
+        .dashboard-container {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== HEADER SECTION ===== */
+        .status-header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .header-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        .status-indicator-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .indicator-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.3), transparent);
+            z-index: -1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.7;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .indicator-icon {
+            font-size: 1.25rem;
+            color: #10b981;
+        }
+
+        .indicator-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .status-indicator.warning .indicator-icon {
+            color: #f59e0b;
+        }
+
+        .status-indicator.expired .indicator-icon {
+            color: #ef4444;
+        }
+
+        .status-indicator.ready .indicator-icon {
+            color: #3b82f6;
+        }
+
+        /* ===== COUNTDOWN SECTION ===== */
+        .countdown-section {
+            margin-bottom: 3rem;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding: 0 1.5rem;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .header-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .header-subtitle {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-left: auto;
+            padding-right: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .countdown-display {
+            padding: 2rem;
+        }
+
+        .countdown-grid {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .countdown-unit {
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .unit-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .unit-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .unit-progress {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .countdown-separator {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-top: -1rem;
+        }
+
+        /* Progress Bar */
+        .countdown-progress {
+            margin: 3rem 0;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .progress-percent {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill-main {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .progress-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: glowMove 2s infinite linear;
+        }
+
+        @keyframes glowMove {
+            0% {
+                transform: translateX(-100px);
+            }
+
+            100% {
+                transform: translateX(calc(100vw + 100px));
+            }
+        }
+
+        .progress-milestones {
+            position: relative;
+            height: 30px;
+            margin-top: 5px;
+        }
+
+        .milestone {
+            position: absolute;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        .milestone-dot {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 50%;
+            margin: 0 auto 5px;
+        }
+
+        .milestone-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            white-space: nowrap;
+        }
+
+        /* Countdown Stats */
+        .countdown-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-item i {
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* Waiting State Styles */
+        .waiting-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .waiting-icon {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+
+        .waiting-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #f8fafc;
+        }
+
+        .waiting-description {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* ===== ACCESS SECTION ===== */
+        .access-section {
+            margin-bottom: 3rem;
+        }
+
+        .access-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 0 0.5rem;
+        }
+
+        .access-item {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .access-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+
+        .access-content h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .access-description {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .access-status-value {
+            margin: 1rem 0;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-badge.available {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .status-badge.downloaded {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .status-badge.expired {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .status-badge.permanent {
+            background: rgba(148, 163, 184, 0.1);
+            color: #94a3b8;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .status-badge.platform {
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .status-badge.onetime {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            margin-top: auto;
+        }
+
+        .download-btn:hover:not(.disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .download-btn.disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            cursor: not-allowed;
+        }
+
+        .access-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== INSTRUCTIONS SECTION ===== */
+        .instructions-section {
+            margin: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .instruction-card {
+            padding: 1.5rem;
+            height: 100%;
+        }
+
+        .instruction-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .instruction-number {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .instruction-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+
+        .instruction-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .instruction-card p {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .instruction-checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .checklist-item i {
+            color: #10b981;
+        }
+
+        .code-block {
+            position: relative;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            color: #00ff88;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+        }
+
+        .copy-code {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .copy-code:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .instruction-links {
+            margin: 1.5rem 0;
+        }
+
+        .link-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .link-button:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .instruction-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+        }
+
+        .risk-settings {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .risk-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .risk-item i {
+            color: #ef4444;
+        }
+
+        /* ===== EXPIRED MESSAGE ===== */
+        .expired-message {
+            margin: 3rem auto;
+            max-width: 600px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .expired-header {
+            margin-bottom: 2rem;
+        }
+
+        .expired-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .icon-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .expired-alert {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .expired-alert i {
+            font-size: 1.5rem;
+            color: #ef4444;
+            margin-top: 2px;
+        }
+
+        .alert-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #fca5a5;
+        }
+
+        .expired-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+        }
+
+        .info-item i {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .info-content h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: #f8fafc;
+        }
+
+        .expired-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .action-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        /* ===== MOBILE WARNING ===== */
+        .mobile-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 2rem;
+        }
+
+        .warning-content {
+            max-width: 500px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .warning-icon-large {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 2rem;
+        }
+
+        .warning-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #f8fafc;
+        }
+
+        .warning-content p {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* ===== NOTIFICATIONS ===== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: #1e293b;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10000;
+            transform: translateX(100%);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .notification.success {
+            background: #10b981;
+            color: white;
+        }
+
+        .notification.error {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .countdown-grid {
+                gap: 1rem;
+            }
+
+            .countdown-unit {
+                min-width: 80px;
+            }
+
+            .unit-value {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .nav-brand {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .status-header-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+
+            .countdown-grid {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .countdown-separator {
+                display: none;
+            }
+
+            .countdown-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .instructions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .access-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content h1 {
+                font-size: 2rem;
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .unit-value {
+                font-size: 2rem;
+            }
+
+            .unit-label {
+                font-size: 0.8rem;
+            }
+
+            .instruction-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .instruction-card p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Falling Currency Background -->
+    <div class="currency-background" id="currencyCanvas">
+        <!-- Currency symbols will be generated by JS -->
+    </div>
+
+    <!-- Mobile Warning Overlay -->
+    <div id="mobile-warning" class="mobile-warning">
+        <div class="warning-content glass-card">
+            <div class="warning-icon-large">
+                <i class="fas fa-desktop"></i>
+            </div>
+            <h2>Desktop Experience Required</h2>
+            <p>nayTrade bot requires desktop/laptop for optimal trading execution.</p>
+            <button class="btn-primary" onclick="location.reload()">
+                <i class="fas fa-redo"></i> I'm Using Desktop
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="dashboard-nav glass-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="logo-container"
+                    style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                    <div class="logo-icon"
+                        style="width: 45px; height: 45px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span class="logo-text"
+                        style="font-size: 2rem; font-weight: 800; letter-spacing: -1px; color: white;">nay<span
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Trade</span></span>
+                </a>
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-email" id="userEmailDisplay">Trial Status</span>
+                        <span class="user-status-label">Active Monitoring</span>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <div class="nav-separator"></div>
+                <a href="login.html" class="nav-link logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Background Elements -->
+        <div class="dashboard-background">
+            <div class="bg-grid"></div>
+            <div class="bg-dots"></div>
+        </div>
+
+        <!-- Main Content -->
+        <section class="trial-status-section">
+            <div class="container">
+                <!-- Header Section -->
+                <div class="status-header-section">
+                    <div class="header-content">
+                        <h1 class="gradient-text">Your Trial Status</h1>
+                        <p class="section-subtitle">Monitor your AI trading bot access and remaining time</p>
+                    </div>
+                    <div class="status-indicator-container" id="trialStatusIndicator">
+                        <div class="status-indicator active">
+                            <div class="indicator-glow"></div>
+                            <div class="indicator-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <span class="indicator-text" id="statusText">Trial Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Countdown Section -->
+                <div class="countdown-section">
+                    <div class="countdown-card glass-card" id="countdownCard">
+                        <!-- Content akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Access Status Section -->
+                <div class="access-section">
+                    <div class="access-card glass-card">
+                        <div class="card-header">
+                            <div class="card-header-left">
+                                <div class="header-icon">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <h2>Bot Access Status</h2>
+                            </div>
+                            <div class="header-subtitle">
+                                <i class="fas fa-info-circle"></i> Current permissions and limitations
+                            </div>
+                        </div>
+
+                        <div class="access-grid">
+                            <div class="access-item">
+                                <div class="access-icon">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <div class="access-content">
+                                    <h3>Download Status</h3>
+                                    <p class="access-description">Bot package availability</p>
+                                    <div class="access-status-value" id="downloadStatus">
+                                        <span class="status-badge available">Available</span>
+                                    </div>
+                                </div>
+                                <button id="downloadBtn" class="download-btn" data-status="available">
+                                    <i class="fas fa-download"></i> Download Bot
+                                </button>
+                            </div>
+
+                            <div class="access-item">
+                                <div class="access-icon">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div class="access-content">
+                                    <h3>Device Lock</h3>
+                                    <p class="access-description">Device access policy</p>
+                                    <div class="access-status-value">
+                                        <span class="status-badge permanent">Permanent</span>
+                                    </div>
+                                </div>
+                                <div class="access-note">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>Locked to this device</span>
+                                </div>
+                            </div>
+
+                            <div class="access-item">
+                                <div class="access-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="access-content">
+                                    <h3>Trial Type</h3>
+                                    <p class="access-description">Access duration</p>
+                                    <div class="access-status-value">
+                                        <span class="status-badge onetime">One-time 7 days</span>
+                                    </div>
+                                </div>
+                                <div class="access-note">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Started: <span id="trialStartDate">Not started</span></span>
+                                </div>
+                            </div>
+
+                            <div class="access-item">
+                                <div class="access-icon">
+                                    <i class="fas fa-desktop"></i>
+                                </div>
+                                <div class="access-content">
+                                    <h3>Platform</h3>
+                                    <p class="access-description">Supported systems</p>
+                                    <div class="access-status-value">
+                                        <span class="status-badge platform">Desktop Only</span>
+                                    </div>
+                                </div>
+                                <div class="access-note">
+                                    <i class="fas fa-laptop"></i>
+                                    <span>Windows/Mac/Linux</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructions Section -->
+                <section class="instructions-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-book"></i> Setup Instructions</h2>
+                        <p class="section-subtitle">Follow these steps to set up and run your trading bot</p>
+                    </div>
+
+                    <div class="instructions-grid">
+                        <div class="instruction-card glass-card">
+                            <div class="instruction-header">
+                                <div class="instruction-number">1</div>
+                                <div class="instruction-icon">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                            </div>
+                            <h3>Download Bot Package</h3>
+                            <p>Click the download button above to get the complete trading bot package.</p>
+                            <div class="instruction-checklist">
+                                <div class="checklist-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>nayTrade_bot.zip included</span>
+                                </div>
+                                <div class="checklist-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>All dependencies included</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="instruction-card glass-card">
+                            <div class="instruction-header">
+                                <div class="instruction-number">2</div>
+                                <div class="instruction-icon">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                            </div>
+                            <h3>Environment Setup</h3>
+                            <p>Install Python 3.9+ and required packages:</p>
+                            <div class="code-block">
+                                <code>pip install -r requirements.txt</code>
+                                <button class="copy-code" data-code="pip install -r requirements.txt">
+                                    <i class="far fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="instruction-note">
+                                <i class="fas fa-lightbulb"></i> Includes MetaTrader5, pandas, numpy, ta-lib
+                            </div>
+                        </div>
+
+                        <div class="instruction-card glass-card">
+                            <div class="instruction-header">
+                                <div class="instruction-number">3</div>
+                                <div class="instruction-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                            </div>
+                            <h3>MetaTrader 5 Setup</h3>
+                            <p>Install MT5 and create demo account:</p>
+                            <div class="instruction-links">
+                                <a href="https://www.metatrader5.com" target="_blank" class="link-button">
+                                    <i class="fas fa-external-link-alt"></i> Download MT5
+                                </a>
+                            </div>
+                            <div class="instruction-note">
+                                <i class="fas fa-info-circle"></i> Free demo account recommended
+                            </div>
+                        </div>
+
+                        <div class="instruction-card glass-card">
+                            <div class="instruction-header">
+                                <div class="instruction-number">4</div>
+                                <div class="instruction-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                            </div>
+                            <h3>Configuration</h3>
+                            <p>Edit config.json with your MT5 credentials:</p>
+                            <div class="code-block">
+                                <pre><code>{
+  "mt5_account": "YOUR_ACCOUNT",
+  "mt5_password": "YOUR_PASSWORD",
+  "mt5_server": "YOUR_SERVER",
+  "symbol": "EURUSD",
+  "risk_per_trade": 1
+}</code></pre>
+                                <button class="copy-code"
+                                    data-code='{"mt5_account": "YOUR_ACCOUNT", "mt5_password": "YOUR_PASSWORD", "mt5_server": "YOUR_SERVER", "symbol": "EURUSD", "risk_per_trade": 1}'>
+                                    <i class="far fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="instruction-card glass-card">
+                            <div class="instruction-header">
+                                <div class="instruction-number">5</div>
+                                <div class="instruction-icon">
+                                    <i class="fas fa-terminal"></i>
+                                </div>
+                            </div>
+                            <h3>Run The Bot</h3>
+                            <p>Open terminal and start the trading bot:</p>
+                            <div class="code-block">
+                                <code>python naytrade_bot.py</code>
+                                <button class="copy-code" data-code="python naytrade_bot.py">
+                                    <i class="far fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="instruction-note">
+                                <i class="fas fa-eye"></i> Monitor logs in console
+                            </div>
+                        </div>
+
+                        <div class="instruction-card glass-card">
+                            <div class="instruction-header">
+                                <div class="instruction-number">6</div>
+                                <div class="instruction-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                            </div>
+                            <h3>Risk Management</h3>
+                            <p>Important safety guidelines:</p>
+                            <div class="risk-settings">
+                                <div class="risk-item">
+                                    <i class="fas fa-stop-circle"></i>
+                                    <span>Stop-Loss: 50 pips minimum</span>
+                                </div>
+                                <div class="risk-item">
+                                    <i class="fas fa-percentage"></i>
+                                    <span>Max 2% risk per trade</span>
+                                </div>
+                                <div class="risk-item">
+                                    <i class="fas fa-chart-pie"></i>
+                                    <span>Diversify your portfolio</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Expired Message (Hidden Initially) -->
+                <div id="expiredMessage" class="expired-message glass-card" style="display: none;">
+                    <div class="expired-header">
+                        <div class="expired-icon">
+                            <i class="fas fa-clock"></i>
+                            <div class="icon-ring"></div>
+                        </div>
+                        <h2>Trial Period Expired</h2>
+                    </div>
+
+                    <div class="expired-content">
+                        <div class="expired-alert">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div class="alert-content">
+                                <h3>Access Disabled</h3>
+                                <p>Your 7-day trial has ended. Bot execution and downloads are now disabled.</p>
+                            </div>
+                        </div>
+
+                        <div class="expired-info">
+                            <div class="info-item">
+                                <i class="fas fa-lock"></i>
+                                <div class="info-content">
+                                    <h4>Device Status</h4>
+                                    <p>This device remains permanently locked to 1 trial only.</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-thumbs-up"></i>
+                                <div class="info-content">
+                                    <h4>Thank You</h4>
+                                    <p>Thank you for trying nayTrade. We hope you found value in our AI trading
+                                        assistant.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="expired-actions">
+                        <a href="index.html" class="btn-primary">
+                            <i class="fas fa-home"></i> Return to Homepage
+                        </a>
+                        <div class="action-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span>For continued access, please contact support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('=== TRIAL-STATUS PAGE LOADED ===');
+
+            // ===== FIXED SESSION VALIDATION =====
+            // JANGAN lakukan redirect otomatis! Biarkan user akses halaman ini
+            // Hanya check desktop device dan tampilkan konten
+
+            // Check desktop device
+            function isDesktopDevice() {
+                return !/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            }
+
+            if (!isDesktopDevice()) {
+                console.log('Not desktop device, showing warning');
+                document.getElementById('mobile-warning').style.display = 'flex';
+                document.querySelector('.dashboard-container').style.display = 'none';
+                return;
+            }
+
+            console.log('Desktop device OK');
+
+            // Create falling currencies
+            function createFallingCurrencies() {
+                const container = document.getElementById('currencyCanvas');
+                if (!container) return;
+
+                const currencies = ['€', '$', '£', '¥', '₿'];
+                const colors = ['#FFD700', '#C0C0C0', '#D4AF37', '#AAA9AD', '#F7931A'];
+
+                for (let i = 0; i < 15; i++) {
+                    const currency = document.createElement('div');
+                    currency.className = 'falling-currency';
+                    currency.innerHTML = currencies[Math.floor(Math.random() * currencies.length)];
+
+                    const left = Math.random() * 100;
+                    const size = 10 + Math.random() * 6;
+                    const delay = Math.random() * 5;
+                    const duration = 10 + Math.random() * 8;
+                    const opacity = 0.1 + Math.random() * 0.2;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+
+                    currency.style.cssText = `
+                        position: absolute;
+                        left: ${left}%;
+                        font-size: ${size}px;
+                        color: ${color};
+                        opacity: ${opacity};
+                        animation: fall ${duration}s linear ${delay}s infinite;
+                        z-index: 0;
+                        user-select: none;
+                        pointer-events: none;
+                        font-weight: bold;
+                    `;
+
+                    container.appendChild(currency);
+                }
+            }
+
+            // Initialize currencies
+            createFallingCurrencies();
+
+            // ===== TRIAL DATA MANAGEMENT =====
+            // Get or create trial data
+            let trialData = JSON.parse(localStorage.getItem('nayTrade_trialData') || '{}');
+
+            // Initialize trial data if doesn't exist
+            if (!trialData.deviceId) {
+                const userEmail = localStorage.getItem('nayTrade_user_email');
+                if (!userEmail) {
+                    // No user session, redirect to login
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                trialData = {
+                    claimed: false,
+                    trialStarted: null,
+                    trialEnds: null,
+                    botDownloaded: false,
+                    deviceId: localStorage.getItem('nayTrade_current_device') || 'device_' + Date.now(),
+                    userEmail: userEmail
+                };
+                localStorage.setItem('nayTrade_trialData', JSON.stringify(trialData));
+            }
+
+            // Update user email display
+            const userEmailDisplay = document.getElementById('userEmailDisplay');
+            if (userEmailDisplay) {
+                const userEmail = trialData.userEmail || localStorage.getItem('nayTrade_user_email');
+                if (!userEmail) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+                userEmailDisplay.textContent = userEmail;
+            }
+
+            // Format and display trial start date
+            const startDateElement = document.getElementById('trialStartDate');
+            if (startDateElement) {
+                if (trialData.trialStarted) {
+                    const startDate = new Date(trialData.trialStarted);
+                    startDateElement.textContent = startDate.toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric'
+                    });
+                } else {
+                    startDateElement.textContent = 'Not started';
+                }
+            }
+
+            // Update download status and button
+            const downloadBtn = document.getElementById('downloadBtn');
+            const downloadStatusElement = document.getElementById('downloadStatus');
+
+            if (trialData.botDownloaded) {
+                downloadStatusElement.innerHTML =
+                    '<span class="status-badge downloaded"><i class="fas fa-check-circle"></i> Downloaded</span>';
+                if (downloadBtn) {
+                    downloadBtn.innerHTML = '<i class="fas fa-check"></i> Already Downloaded';
+                    downloadBtn.disabled = true;
+                    downloadBtn.classList.add('disabled');
+                    downloadBtn.setAttribute('data-status', 'downloaded');
+                }
+            } else {
+                downloadStatusElement.innerHTML =
+                    '<span class="status-badge available"><i class="fas fa-download"></i> Available</span>';
+                if (downloadBtn) {
+                    downloadBtn.innerHTML = '<i class="fas fa-download"></i> Download Bot';
+                    downloadBtn.disabled = false;
+                    downloadBtn.classList.remove('disabled');
+                    downloadBtn.setAttribute('data-status', 'available');
+                }
+            }
+
+            // Initialize countdown section based on trial status
+            function initializeCountdownSection() {
+                const countdownCard = document.getElementById('countdownCard');
+
+                if (!trialData.trialStarted || !trialData.trialEnds) {
+                    // Trial belum dimulai - tampilkan waiting state
+                    countdownCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="card-header-left">
+                                <div class="header-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h2>Trial Time Remaining</h2>
+                            </div>
+                            <div class="header-subtitle">
+                                <i class="fas fa-calendar-alt"></i>
+                                7-day trial period
+                            </div>
+                        </div>
+                        
+                        <div class="waiting-state">
+                            <div class="waiting-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <h3 class="waiting-title">Download Bot to Start Trial</h3>
+                            <p class="waiting-description">
+                                Your 7-day trial will begin immediately after downloading the bot package.<br>
+                                Click the "Download Bot" button to start your trial.
+                            </p>
+                            <div class="instruction-note" style="justify-content: center;">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Trial starts only after downloading the bot</span>
+                            </div>
+                        </div>
+                    `;
+
+                    // Update status indicator
+                    document.getElementById('trialStatusIndicator').innerHTML = `
+                        <div class="status-indicator ready">
+                            <div class="indicator-glow"></div>
+                            <div class="indicator-icon">
+                                <i class="fas fa-hourglass-start"></i>
+                            </div>
+                            <span class="indicator-text">Ready to Start</span>
+                        </div>
+                    `;
+                } else {
+                    // Trial sudah dimulai - tampilkan countdown
+                    const endDate = new Date(trialData.trialEnds);
+                    const now = new Date();
+
+                    if (endDate <= now) {
+                        // Trial sudah expired
+                        showExpiredState();
+                    } else {
+                        // Tampilkan countdown UI
+                        countdownCard.innerHTML = `
+                            <div class="card-header">
+                                <div class="card-header-left">
+                                    <div class="header-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <h2>Trial Time Remaining</h2>
+                                </div>
+                                <div class="header-subtitle">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    7-day trial period
+                                </div>
+                            </div>
+                            
+                            <div class="countdown-display" id="countdownDisplay">
+                                <div class="countdown-grid">
+                                    <div class="countdown-unit">
+                                        <div class="unit-value" id="days">7</div>
+                                        <div class="unit-label">Days</div>
+                                        <div class="unit-progress">
+                                            <div class="progress-fill" id="dayProgress" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="countdown-separator">:</div>
+                                    <div class="countdown-unit">
+                                        <div class="unit-value" id="hours">00</div>
+                                        <div class="unit-label">Hours</div>
+                                        <div class="unit-progress">
+                                            <div class="progress-fill" id="hourProgress" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="countdown-separator">:</div>
+                                    <div class="countdown-unit">
+                                        <div class="unit-value" id="minutes">00</div>
+                                        <div class="unit-label">Minutes</div>
+                                        <div class="unit-progress">
+                                            <div class="progress-fill" id="minuteProgress" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="countdown-separator">:</div>
+                                    <div class="countdown-unit">
+                                        <div class="unit-value" id="seconds">00</div>
+                                        <div class="unit-label">Seconds</div>
+                                        <div class="unit-progress">
+                                            <div class="progress-fill" id="secondProgress" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="countdown-progress">
+                                    <div class="progress-header">
+                                        <span>Trial Progress</span>
+                                        <span class="progress-percent" id="progressPercentage">0%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-track">
+                                            <div class="progress-fill-main" id="progressFill" style="width: 0%"></div>
+                                            <div class="progress-glow"></div>
+                                        </div>
+                                        <div class="progress-milestones">
+                                            <div class="milestone" style="left: 0%;">
+                                                <div class="milestone-dot"></div>
+                                                <span class="milestone-label">Start</span>
+                                            </div>
+                                            <div class="milestone" style="left: 50%;">
+                                                <div class="milestone-dot"></div>
+                                                <span class="milestone-label">Midpoint</span>
+                                            </div>
+                                            <div class="milestone" style="left: 100%;">
+                                                <div class="milestone-dot"></div>
+                                                <span class="milestone-label">End</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="countdown-stats">
+                                    <div class="stat-item">
+                                        <i class="fas fa-calendar-day"></i>
+                                        <div class="stat-content">
+                                            <div class="stat-value" id="totalDays">7</div>
+                                            <div class="stat-label">Total Days</div>
+                                        </div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <i class="fas fa-hourglass-half"></i>
+                                        <div class="stat-content">
+                                            <div class="stat-value" id="remainingHours">168</div>
+                                            <div class="stat-label">Hours Left</div>
+                                        </div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <i class="fas fa-percentage"></i>
+                                        <div class="stat-content">
+                                            <div class="stat-value" id="completionPercent">0</div>
+                                            <div class="stat-label">Complete</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        // Start countdown
+                        startCountdown(endDate);
+                    }
+                }
+            }
+
+            // Download button handler
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', function () {
+                    const status = this.getAttribute('data-status');
+
+                    if (status === 'available') {
+                        // Check if user is logged in
+                        const userEmail = localStorage.getItem('nayTrade_user_email');
+                        if (!userEmail) {
+                            showNotification('Please login first', 'error');
+                            window.location.href = 'login.html';
+                            return;
+                        }
+
+                        // Simulate download
+                        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+                        this.disabled = true;
+
+                        setTimeout(() => {
+                            // Set trial start time (SAAT DOWNLOAD)
+                            const now = new Date();
+                            const trialEnd = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+
+                            // Update trial data
+                            trialData.botDownloaded = true;
+                            trialData.trialStarted = now.toISOString();
+                            trialData.trialEnds = trialEnd.toISOString();
+                            trialData.claimed = true;
+                            localStorage.setItem('nayTrade_trialData', JSON.stringify(trialData));
+
+                            // Update UI
+                            this.innerHTML = '<i class="fas fa-check"></i> Downloaded';
+                            this.classList.add('disabled');
+                            this.setAttribute('data-status', 'downloaded');
+
+                            downloadStatusElement.innerHTML =
+                                '<span class="status-badge downloaded"><i class="fas fa-check-circle"></i> Downloaded</span>';
+
+                            // Update start date display
+                            if (startDateElement) {
+                                startDateElement.textContent = now.toLocaleDateString('en-US', {
+                                    month: 'short',
+                                    day: 'numeric',
+                                    year: 'numeric'
+                                });
+                            }
+
+                            // Trigger fake download
+                            const blob = new Blob(['Fake bot content - this is a simulation'],
+                                { type: 'application/zip' });
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.href = url;
+                            a.download = 'nayTrade_bot.zip';
+                            document.body.appendChild(a);
+                            a.click();
+                            document.body.removeChild(a);
+                            URL.revokeObjectURL(url);
+
+                            // Show success message
+                            showNotification('Bot downloaded successfully! Trial started!', 'success');
+
+                            // Reinitialize countdown section
+                            initializeCountdownSection();
+                        }, 1500);
+                    }
+                });
+            }
+
+            // Copy code buttons
+            document.querySelectorAll('.copy-code').forEach(button => {
+                button.addEventListener('click', function () {
+                    const code = this.getAttribute('data-code');
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalIcon = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check"></i>';
+                        this.classList.add('copied');
+
+                        setTimeout(() => {
+                            this.innerHTML = originalIcon;
+                            this.classList.remove('copied');
+                        }, 2000);
+
+                        showNotification('Code copied to clipboard!', 'success');
+                    }).catch(err => {
+                        console.error('Failed to copy: ', err);
+                        showNotification('Failed to copy code', 'error');
+                    });
+                });
+            });
+
+            function startCountdown(endDate) {
+                const countdownFunction = setInterval(() => {
+                    const now = new Date().getTime();
+                    const end = new Date(endDate).getTime();
+                    const distance = end - now;
+
+                    if (distance < 0) {
+                        clearInterval(countdownFunction);
+                        showExpiredState();
+                        return;
+                    }
+
+                    // Calculate time units
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    // Update display
+                    if (document.getElementById('days')) {
+                        document.getElementById('days').textContent = days;
+                        document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                        document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                        document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+                        // Calculate and update remaining hours
+                        const totalHours = (days * 24) + hours;
+                        document.getElementById('remainingHours').textContent = totalHours;
+
+                        // Calculate progress percentage
+                        const totalDuration = 7 * 24 * 60 * 60 * 1000; // 7 days in milliseconds
+                        const elapsed = totalDuration - distance;
+                        const percent = (elapsed / totalDuration) * 100;
+
+                        // Update progress bar and percentage
+                        document.getElementById('progressFill').style.width = percent + '%';
+                        document.getElementById('progressPercentage').textContent = Math.round(percent) + '%';
+                        document.getElementById('completionPercent').textContent = Math.round(percent);
+
+                        // Update unit progress bars
+                        const hourPercent = (hours / 24) * 100;
+                        const minutePercent = (minutes / 60) * 100;
+                        const secondPercent = (seconds / 60) * 100;
+
+                        document.getElementById('dayProgress').style.width = (days / 7) * 100 + '%';
+                        document.getElementById('hourProgress').style.width = hourPercent + '%';
+                        document.getElementById('minuteProgress').style.width = minutePercent + '%';
+                        document.getElementById('secondProgress').style.width = secondPercent + '%';
+
+                        // Update status indicator based on time left
+                        updateStatusIndicator(days, hours, percent);
+                    }
+                }, 1000);
+            }
+
+            function updateStatusIndicator(days, hours, percent) {
+                const statusIndicator = document.getElementById('trialStatusIndicator');
+
+                if (days === 0 && hours < 24) {
+                    // Less than 24 hours remaining
+                    statusIndicator.innerHTML = `
+                    <div class="status-indicator warning">
+                        <div class="indicator-glow"></div>
+                        <div class="indicator-icon">
+                            <i class="fas fa-hourglass-end"></i>
+                        </div>
+                        <span class="indicator-text">Ending Soon</span>
+                    </div>
+                `;
+                } else if (percent > 90) {
+                    // Over 90% complete
+                    statusIndicator.innerHTML = `
+                    <div class="status-indicator warning">
+                        <div class="indicator-glow"></div>
+                        <div class="indicator-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <span class="indicator-text">Almost Expired</span>
+                    </div>
+                `;
+                } else {
+                    // Normal state
+                    statusIndicator.innerHTML = `
+                    <div class="status-indicator active">
+                        <div class="indicator-glow"></div>
+                        <div class="indicator-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <span class="indicator-text">Trial Active</span>
+                    </div>
+                `;
+                }
+            }
+
+            function showExpiredState() {
+                // Update status indicator
+                const statusIndicator = document.getElementById('trialStatusIndicator');
+                statusIndicator.innerHTML = `
+                <div class="status-indicator expired">
+                    <div class="indicator-glow"></div>
+                    <div class="indicator-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <span class="indicator-text">Trial Expired</span>
+                </div>
+            `;
+
+                // Show expired message
+                document.getElementById('expiredMessage').style.display = 'block';
+
+                // Hide countdown section
+                document.querySelector('.countdown-section').style.display = 'none';
+
+                // Update download button
+                const downloadBtn = document.getElementById('downloadBtn');
+                if (downloadBtn) {
+                    downloadBtn.innerHTML = '<i class="fas fa-ban"></i> Trial Expired';
+                    downloadBtn.disabled = true;
+                    downloadBtn.classList.add('disabled');
+                    downloadBtn.setAttribute('data-status', 'expired');
+                }
+
+                // Update download status
+                const downloadStatusElement = document.getElementById('downloadStatus');
+                if (downloadStatusElement) {
+                    downloadStatusElement.innerHTML =
+                        '<span class="status-badge expired"><i class="fas fa-ban"></i> Expired</span>';
+                }
+            }
+
+            function showNotification(message, type) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+
+                // Add to body
+                document.body.appendChild(notification);
+
+                // Show notification
+                setTimeout(() => notification.classList.add('show'), 10);
+
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+
+            // Initialize the page
+            initializeCountdownSection();
+        });
+    </script>
+</body>
+
+</html>

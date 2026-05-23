@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout - nayTrade</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional page-specific styles */
+        .page-logout {
+            background: linear-gradient(135deg, #050510 0%, #0a0a1a 50%, #0a1525 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-logout::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 136, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(0, 255, 255, 0.03) 0%, transparent 50%);
+            animation: float 20s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        .logout-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .logout-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2.5rem;
+            box-shadow: var(--glass-shadow);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .logout-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .logout-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .logout-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .logout-icon::after {
+            content: '';
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            opacity: 0.2;
+            z-index: -1;
+            animation: pulse 2s infinite;
+        }
+
+        .logout-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .logout-message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .device-note {
+            background: rgba(255, 170, 0, 0.08);
+            border-left: 3px solid var(--accent-gold);
+            border-radius: var(--radius-sm);
+            padding: 1.2rem;
+            text-align: left;
+            margin: 2rem 0;
+        }
+
+        .device-note h4 {
+            color: var(--accent-gold);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .device-note h4 i {
+            font-size: 1.2rem;
+        }
+
+        .device-note p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .redirect-notice {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 1.5rem;
+        }
+
+        .redirect-notice i {
+            color: var(--accent-cyan);
+        }
+
+        .progress-ring {
+            width: 60px;
+            height: 60px;
+            margin: 2rem auto;
+        }
+
+        .progress-ring circle {
+            fill: none;
+            stroke-width: 4;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .progress-ring-background {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-ring-foreground {
+            stroke: var(--accent-cyan);
+            stroke-dasharray: 157;
+            stroke-dashoffset: 157;
+            animation: countdown 3s linear forwards;
+        }
+
+        .logout-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.2;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes countdown {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            33% {
+                transform: translate(-30px, 30px) rotate(1deg);
+            }
+
+            66% {
+                transform: translate(20px, -20px) rotate(-1deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logout-card {
+                padding: 2.5rem 2rem;
+            }
+
+            .logout-title {
+                font-size: 2rem;
+            }
+
+            .logout-icon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .logout-icon i {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-logout {
+                padding: 1rem;
+            }
+
+            .logout-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .logout-title {
+                font-size: 1.8rem;
+            }
+
+            .logout-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-logout">
+    <div class="logout-container">
+        <div class="logout-card">
+            <div class="logout-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+
+            <h1 class="logout-title">Logged Out Successfully</h1>
+
+            <p class="logout-message">
+                You have been securely logged out of your nayTrade account.
+                All session data has been cleared from this browser.
+            </p>
+
+            <div class="device-note">
+                <h4><i class="fas fa-shield-alt"></i> Device Security Note</h4>
+                <p><strong>Device lock remains active:</strong> This device is permanently registered with our security
+                    system.</p>
+                <p><strong>Trial restriction:</strong> This device can only have 1 trial period forever.</p>
+            </div>
+
+            <div class="progress-ring">
+                <svg viewBox="0 0 60 60">
+                    <circle class="progress-ring-background" cx="30" cy="30" r="25"></circle>
+                    <circle class="progress-ring-foreground" cx="30" cy="30" r="25"></circle>
+                </svg>
+            </div>
+
+            <div class="redirect-notice">
+                <i class="fas fa-clock"></i>
+                <span>Redirecting to home page in <span id="countdown">3</span> seconds...</span>
+            </div>
+
+            <div class="logout-actions">
+                <a href="index.html" class="btn btn-primary">
+                    <i class="fas fa-home"></i> Go Home Now
+                </a>
+                <a href="login.html" class="btn btn-secondary">
+                    <i class="fas fa-sign-in-alt"></i> Login Again
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <p>© 2023 nayTrade. All rights reserved.</p>
+            <p class="footer-links">
+                <a href="#">Privacy Policy</a> •
+                <a href="#">Terms of Service</a> •
+                <a href="#">Support</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Clear session data
+            sessionStorage.removeItem('nayTrade_session_token');
+            sessionStorage.removeItem('nayTrade_user_email');
+            sessionStorage.removeItem('nayTrade_trial_claimed');
+
+            // Countdown timer
+            let countdown = 3;
+            const countdownElement = document.getElementById('countdown');
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                countdownElement.textContent = countdown;
+
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    window.location.href = 'index.html';
+                }
+            }, 1000);
+
+            // Add falling currency animation
+            function createFallingCurrency() {
+                const currencies = ['€', '$', '£', '¥'];
+                const currency = currencies[Math.floor(Math.random() * currencies.length)];
+
+                const element = document.createElement('div');
+                element.className = 'falling-currency';
+                element.textContent = currency;
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.fontSize = (Math.random() * 20 + 14) + 'px';
+                element.style.opacity = Math.random() * 0.5 + 0.3;
+                element.style.color = '#ffaa00';
+                element.style.position = 'absolute';
+                element.style.top = '-50px';
+                element.style.zIndex = '1';
+                element.style.animation = `fall ${Math.random() * 3 + 5}s linear forwards`;
+
+                document.querySelector('.page-logout').appendChild(element);
+
+                // Remove after animation completes
+                setTimeout(() => {
+                    if (element.parentNode) {
+                        element.parentNode.removeChild(element);
+                    }
+                }, 8000);
+            }
+
+            // Create falling currencies periodically
+            setInterval(createFallingCurrency, 800);
+
+            // Create initial batch
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createFallingCurrency, i * 300);
+            }
+
+            // Add falling animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fall {
+                    0% {
+                        transform: translateY(0) rotate(0deg);
+                        opacity: 0.7;
+                    }
+                    100% {
+                        transform: translateY(100vh) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+                
+                .falling-currency {
+                    pointer-events: none;
+                    user-select: none;
+                    font-weight: bold;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - nayTrade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0b14 0%, #111827 100%);
+            color: #f9fafb;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Trading Chart Background */
+        .trading-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+            background-image:
+                linear-gradient(90deg, transparent 95%, rgba(59, 130, 246, 0.1) 100%),
+                linear-gradient(0deg, transparent 95%, rgba(59, 130, 246, 0.1) 100%);
+            background-size: 50px 50px;
+        }
+
+        /* Navigation */
+        .main-nav {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: #d1d5db;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: #1f2937;
+            border-radius: 12px;
+            border: 1px solid #374151;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-info:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-email {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .user-status {
+            font-size: 0.75rem;
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1600px;
+            /* Diperlebar dari 1400px */
+            margin: 100px auto 40px;
+            padding: 0 2rem;
+        }
+
+        /* Dashboard Layout Grid */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            /* Kolom sidebar lebih kecil */
+            gap: 2rem;
+        }
+
+        .main-column {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-column {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Header */
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            grid-column: 1 / -1;
+        }
+
+        .dashboard-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #60a5fa 30%, #3b82f6 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-subtitle {
+            font-size: 1.1rem;
+            color: #9ca3af;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            /* Lebar diperbesar */
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card {
+            background: rgba(31, 41, 55, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(55, 65, 81, 0.5);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 140px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .stat-title h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+        }
+
+        .stat-title p {
+            color: #9ca3af;
+            font-size: 0.85rem;
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #10b981;
+            text-align: right;
+        }
+
+        /* Trial Section */
+        .main-trial-section {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.9) 0%, rgba(30, 41, 59, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .main-trial-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .main-trial-info {
+            text-align: left;
+        }
+
+        .main-trial-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .main-trial-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .main-trial-description {
+            color: #d1d5db;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .main-trial-features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .main-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.8rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            font-size: 0.95rem;
+        }
+
+        .main-feature-item i {
+            color: #10b981;
+            font-size: 1rem;
+        }
+
+        .main-trial-action {
+            text-align: center;
+        }
+
+        .main-trial-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .main-trial-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .main-trial-disclaimer {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            line-height: 1.4;
+        }
+
+        /* Risk Section */
+        .risk-section {
+            background: rgba(31, 41, 55, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .risk-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .risk-header h2 {
+            font-size: 1.3rem;
+        }
+
+        .risk-header i {
+            color: #ef4444;
+            font-size: 1.3rem;
+        }
+
+        .risk-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .risk-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 1rem;
+            background: rgba(239, 68, 68, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 12px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .risk-item i {
+            color: #ef4444;
+            margin-top: 2px;
+            min-width: 20px;
+            font-size: 0.9rem;
+        }
+
+        .risk-content h4 {
+            margin-bottom: 0.4rem;
+            color: #fca5a5;
+            font-size: 0.95rem;
+        }
+
+        .risk-content p {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .acknowledgement {
+            padding: 1.2rem;
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 12px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .ack-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .ack-checkbox input {
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .ack-text {
+            color: #9ca3af;
+            line-height: 1.6;
+            font-size: 0.85rem;
+        }
+
+        /* Instructions Section - DIPERBESAR dan Diatur Layout */
+        .instructions-section {
+            margin-top: 2rem;
+            grid-column: 1;
+            /* Hanya di kolom utama */
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            /* Diperbesar */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            /* Diperbesar */
+            color: #9ca3af;
+            max-width: 800px;
+            /* Diperlebar */
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* HORIZONTAL STEPS CONTAINER - DIPERBESAR */
+        .horizontal-steps-container {
+            position: relative;
+            padding: 3rem 0;
+            width: 100%;
+        }
+
+        /* Connecting Line */
+        .horizontal-steps-line {
+            position: absolute;
+            top: 120px;
+            left: 40px;
+            /* Disesuaikan */
+            right: 40px;
+            /* Disesuaikan */
+            height: 4px;
+            /* Dipertebal */
+            background: linear-gradient(90deg,
+                    rgba(59, 130, 246, 0.3) 0%,
+                    rgba(59, 130, 246, 0.8) 50%,
+                    rgba(59, 130, 246, 0.3) 100%);
+            z-index: 1;
+        }
+
+        /* Steps Wrapper - Horizontal */
+        .horizontal-steps-wrapper {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+            gap: 1rem;
+            /* Jarak antar step */
+        }
+
+        /* Individual Horizontal Step - DIPERBESAR */
+        .horizontal-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 0 0.5rem;
+            min-width: 0;
+            /* Reset untuk fleksibilitas */
+        }
+
+        /* Step Number Container */
+        .horizontal-step-number-container {
+            position: relative;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .horizontal-step-number {
+            width: 100px;
+            /* Diperbesar */
+            height: 100px;
+            /* Diperbesar */
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            /* Diperbesar */
+            font-weight: 700;
+            color: white;
+            position: relative;
+            z-index: 3;
+            border: 8px solid #111827;
+            /* Dipertebal */
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+            transition: all 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .horizontal-step:hover .horizontal-step-number {
+            transform: scale(1.15);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.7);
+        }
+
+        /* Step Icon */
+        .horizontal-step-icon {
+            width: 90px;
+            /* Diperbesar */
+            height: 90px;
+            /* Diperbesar */
+            background: rgba(59, 130, 246, 0.15);
+            border-radius: 20px;
+            /* Diperbesar */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            /* Diperbesar */
+            color: #3b82f6;
+            margin: 2rem auto;
+            /* Diperbesar jarak */
+            transition: all 0.3s ease;
+        }
+
+        .horizontal-step:hover .horizontal-step-icon {
+            background: rgba(59, 130, 246, 0.25);
+            transform: translateY(-8px);
+        }
+
+        /* Step Content */
+        .horizontal-step-content {
+            padding: 0 0.5rem;
+            width: 100%;
+        }
+
+        .horizontal-step-content h4 {
+            font-size: 1.5rem;
+            /* Diperbesar */
+            font-weight: 600;
+            color: #f9fafb;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            min-height: 3.5rem;
+        }
+
+        .horizontal-step-content p {
+            color: #d1d5db;
+            font-size: 1.05rem;
+            /* Diperbesar */
+            line-height: 1.6;
+            opacity: 0.9;
+            max-width: 280px;
+            /* Diperlebar */
+            margin: 0 auto;
+        }
+
+        /* Step Arrow */
+        .step-connector {
+            position: absolute;
+            top: 50px;
+            right: -35px;
+            color: #3b82f6;
+            font-size: 2.5rem;
+            /* Diperbesar */
+            opacity: 0.7;
+            z-index: 3;
+        }
+
+        /* Remove arrow from last step */
+        .horizontal-step:last-child .step-connector {
+            display: none;
+        }
+
+        /* Alert */
+        .alert {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(55, 65, 81, 0.5);
+            border-left: 4px solid #10b981;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .alert-error {
+            border-left-color: #ef4444;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1600px) {
+            .main-content {
+                max-width: 1400px;
+            }
+
+            .horizontal-step-number {
+                width: 90px;
+                height: 90px;
+                font-size: 2.2rem;
+            }
+
+            .horizontal-step-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2.2rem;
+            }
+
+            .horizontal-step-content h4 {
+                font-size: 1.4rem;
+            }
+
+            .horizontal-step-content p {
+                font-size: 1rem;
+                max-width: 260px;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .horizontal-step-number {
+                width: 85px;
+                height: 85px;
+                font-size: 2rem;
+            }
+
+            .horizontal-step-icon {
+                width: 75px;
+                height: 75px;
+                font-size: 2rem;
+            }
+
+            .horizontal-step-content h4 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-column {
+                order: 1;
+            }
+
+            .main-column {
+                order: 2;
+            }
+
+            .instructions-section {
+                grid-column: 1;
+            }
+
+            .horizontal-steps-wrapper {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 2rem;
+            }
+
+            .horizontal-step {
+                flex: 0 0 calc(33.333% - 2rem);
+                min-width: calc(33.333% - 2rem);
+            }
+
+            .horizontal-steps-line {
+                display: none;
+            }
+
+            .step-connector {
+                display: none;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-trial-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .main-trial-info {
+                text-align: center;
+            }
+
+            .main-trial-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .horizontal-step {
+                flex: 0 0 calc(50% - 2rem);
+                min-width: calc(50% - 2rem);
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 0 1rem;
+                margin-top: 80px;
+            }
+
+            .dashboard-title {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-trial-features {
+                grid-template-columns: 1fr;
+            }
+
+            .horizontal-step {
+                flex: 0 0 100%;
+                min-width: 100%;
+                margin-bottom: 3rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .horizontal-step-content h4 {
+                font-size: 1.3rem;
+            }
+
+            .horizontal-step-content p {
+                font-size: 1rem;
+                max-width: 400px;
+            }
+
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .nav-right {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-link {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .alert {
+                left: 1rem;
+                right: 1rem;
+                max-width: none;
+            }
+
+            .dashboard-layout {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .horizontal-step-number {
+                width: 80px;
+                height: 80px;
+                font-size: 1.8rem;
+            }
+
+            .horizontal-step-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .main-trial-title {
+                font-size: 1.5rem;
+            }
+
+            .main-trial-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .horizontal-step-content h4 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Trading Chart Background -->
+    <div class="trading-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-content">
+            <a href="index.html" class="logo"
+                style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                <div class="logo-icon"
+                    style="width: 45px; height: 45px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <span class="logo-text"
+                    style="font-size: 2rem; font-weight: 800; letter-spacing: -1px; color: white;">nay<span
+                        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Trade</span></span>
+            </a>
+            <div class="nav-right">
+                <a href="trial-status.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    Trial Status
+                </a>
+
+                <div class="user-info" onclick="window.location.href='profile.html'">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-email" id="userEmail">Loading...</span>
+                        <span class="user-status">Trial Dashboard</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1 class="dashboard-title">Professional Trading Solution</h1>
+            <p class="dashboard-subtitle">For serious traders who understand risk. AI-powered execution with swing
+                trading strategy and risk management focus.</p>
+        </header>
+
+        <!-- Dashboard Layout -->
+        <div class="dashboard-layout">
+            <!-- Main Column - LEBAR UTAMA -->
+            <div class="main-column">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                            <div class="stat-title">
+                                <h3>Device Status</h3>
+                                <p>Your device is verified</p>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="deviceStatus">Ready for Trial</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-title">
+                                <h3>7-Day Trial</h3>
+                                <p>Full access period</p>
+                            </div>
+                        </div>
+                        <div class="stat-value">168 Hours</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="stat-title">
+                                <h3>Bot Package</h3>
+                                <p>One-time download</p>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="downloadStatus">Available</div>
+                    </div>
+                </div>
+
+                <!-- Trial Section -->
+                <section class="main-trial-section">
+                    <div class="main-trial-content">
+                        <div class="main-trial-info">
+                            <div class="main-trial-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h2 class="main-trial-title">7 Day Free Trial</h2>
+                            <p class="main-trial-description">Experience professional AI trading with full access to our
+                                swing trading bot</p>
+
+                            <div class="main-trial-features">
+                                <div class="main-feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>24/7 Monitoring</span>
+                                </div>
+                                <div class="main-feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Risk Management</span>
+                                </div>
+                                <div class="main-feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Swing Trading Strategy</span>
+                                </div>
+                                <div class="main-feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Desktop Execution</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="main-trial-action">
+                            <button id="startTrialBtn" class="main-trial-btn">
+                                <i class="fas fa-play-circle"></i>
+                                Start 7-Day Free Trial
+                            </button>
+                            <p class="main-trial-disclaimer">
+                                <i class="fas fa-info-circle"></i>
+                                Trial locks to this device permanently
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Instructions Section - DIPERBESAR dan MEMENUHI RUANG -->
+                <section class="instructions-section">
+                    <div class="section-header">
+                        <h2 class="section-title">How to Use the Trading Bot</h2>
+                        <p class="section-subtitle">Step-by-step guide to get started with automated trading</p>
+                    </div>
+
+                    <div class="horizontal-steps-container">
+                        <div class="horizontal-steps-line"></div>
+
+                        <div class="horizontal-steps-wrapper">
+                            <!-- Step 1 -->
+                            <div class="horizontal-step">
+                                <div class="horizontal-step-number-container">
+                                    <div class="horizontal-step-number">1</div>
+                                    <div class="step-connector">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </div>
+                                </div>
+                                <div class="horizontal-step-icon">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <div class="horizontal-step-content">
+                                    <h4>Download Package</h4>
+                                    <p>Get the complete bot package after claiming your trial</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="horizontal-step">
+                                <div class="horizontal-step-number-container">
+                                    <div class="horizontal-step-number">2</div>
+                                    <div class="step-connector">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </div>
+                                </div>
+                                <div class="horizontal-step-icon">
+                                    <i class="fas fa-file-archive"></i>
+                                </div>
+                                <div class="horizontal-step-content">
+                                    <h4>Extract Files</h4>
+                                    <p>Unzip to a dedicated folder on your desktop</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="horizontal-step">
+                                <div class="horizontal-step-number-container">
+                                    <div class="horizontal-step-number">3</div>
+                                    <div class="step-connector">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </div>
+                                </div>
+                                <div class="horizontal-step-icon">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div class="horizontal-step-content">
+                                    <h4>Configure Settings</h4>
+                                    <p>Edit config.json with your MT5 account details</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="horizontal-step">
+                                <div class="horizontal-step-number-container">
+                                    <div class="horizontal-step-number">4</div>
+                                    <div class="step-connector">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </div>
+                                </div>
+                                <div class="horizontal-step-icon">
+                                    <i class="fas fa-terminal"></i>
+                                </div>
+                                <div class="horizontal-step-content">
+                                    <h4>Run Bot</h4>
+                                    <p>Execute via command line: python bot.py</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 5 -->
+                            <div class="horizontal-step">
+                                <div class="horizontal-step-number-container">
+                                    <div class="horizontal-step-number">5</div>
+                                </div>
+                                <div class="horizontal-step-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="horizontal-step-content">
+                                    <h4>Monitor & Adjust</h4>
+                                    <p>Actively monitor bot execution and adjust settings</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sidebar Column - DIKECILKAN -->
+            <div class="sidebar-column">
+                <!-- Risk Acknowledgement -->
+                <section class="risk-section">
+                    <div class="risk-header">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h2>Trading Risk Acknowledgement</h2>
+                    </div>
+
+                    <div class="risk-grid">
+                        <div class="risk-item">
+                            <i class="fas fa-times-circle"></i>
+                            <div class="risk-content">
+                                <h4>Risk of Financial Loss</h4>
+                                <p>Trading involves substantial risk of loss.</p>
+                            </div>
+                        </div>
+
+                        <div class="risk-item">
+                            <i class="fas fa-times-circle"></i>
+                            <div class="risk-content">
+                                <h4>Bot as Assistant Only</h4>
+                                <p>The bot is a trading assistant tool only.</p>
+                            </div>
+                        </div>
+
+                        <div class="risk-item">
+                            <i class="fas fa-times-circle"></i>
+                            <div class="risk-content">
+                                <h4>Desktop Required</h4>
+                                <p>Runs locally on desktop/laptop only.</p>
+                            </div>
+                        </div>
+
+                        <div class="risk-item">
+                            <i class="fas fa-times-circle"></i>
+                            <div class="risk-content">
+                                <h4>One Device Policy</h4>
+                                <p>Each device can only claim one trial.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="acknowledgement">
+                        <label class="ack-checkbox">
+                            <input type="checkbox" id="riskAcknowledge">
+                            <span class="ack-text">
+                                I understand and accept all trading risks involved. This device will be permanently
+                                locked to one trial only.
+                            </span>
+                        </label>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Dashboard loaded successfully');
+
+            // PERBAIKI: Check session dengan benar
+            const sessionToken = localStorage.getItem('nayTrade_session_token');
+            const userEmail = localStorage.getItem('nayTrade_user_email');
+            const deviceVerified = localStorage.getItem('nayTrade_device_verified');
+
+            console.log('Session check:', { sessionToken, userEmail, deviceVerified });
+
+            // Jika tidak ada session atau device belum diverifikasi
+            if (!sessionToken || !userEmail) {
+                console.log('No valid session, redirecting to login');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Jika device belum diverifikasi
+            if (deviceVerified !== 'true') {
+                console.log('Device not verified, redirecting to device verification');
+                window.location.href = 'device-verify.html';
+                return;
+            }
+
+            // Set user email
+            document.getElementById('userEmail').textContent = userEmail;
+
+            // Check trial status
+            const trialData = JSON.parse(localStorage.getItem('nayTrade_trialData') || '{}');
+
+            if (trialData.claimed) {
+                updateUIForClaimedTrial(trialData);
+            }
+
+            // Pastikan link trial-status berfungsi
+            const trialStatusLink = document.querySelector('a[href="trial-status.html"]');
+            if (trialStatusLink) {
+                trialStatusLink.addEventListener('click', function (e) {
+                    console.log('Trial status link clicked');
+                    // Biarkan browser menangani navigasi normal
+                });
+            }
+
+            // Start Trial Button
+            document.getElementById('startTrialBtn').addEventListener('click', function () {
+                console.log('Start trial clicked');
+
+                const checkbox = document.getElementById('riskAcknowledge');
+
+                if (!checkbox.checked) {
+                    showAlert('Please acknowledge the trading risks before claiming trial', 'error');
+                    return;
+                }
+
+                const btn = this;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Starting Trial...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    const deviceId = localStorage.getItem('nayTrade_current_device') ||
+                        localStorage.getItem('nayTrade_device_id') ||
+                        'device_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+
+                    localStorage.setItem('nayTrade_current_device', deviceId);
+
+                    const trialData = {
+                        claimed: true,
+                        claimedAt: new Date().toISOString(),
+                        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+                        deviceId: deviceId,
+                        userEmail: userEmail,
+                        botDownloaded: false
+                    };
+                    localStorage.setItem('nayTrade_trialData', JSON.stringify(trialData));
+
+                    showAlert('Trial started successfully! Redirecting...', 'success');
+
+                    setTimeout(() => {
+                        window.location.href = 'trial-status.html';
+                    }, 2000);
+                }, 1500);
+            });
+
+            // Alert function
+            function showAlert(message, type) {
+                const existingAlert = document.querySelector('.alert');
+                if (existingAlert) existingAlert.remove();
+
+                const alert = document.createElement('div');
+                alert.className = `alert ${type === 'error' ? 'alert-error' : ''}`;
+                alert.innerHTML = `
+                <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'}"></i>
+                <span>${message}</span>
+            `;
+
+                document.body.appendChild(alert);
+
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        alert.style.animation = 'slideIn 0.3s ease reverse';
+                        setTimeout(() => alert.remove(), 300);
+                    }
+                }, 5000);
+            }
+
+            function updateUIForClaimedTrial(trialData) {
+                const btn = document.getElementById('startTrialBtn');
+                btn.innerHTML = '<i class="fas fa-external-link-alt"></i> Go to Trial Status';
+                btn.onclick = () => {
+                    window.location.href = 'trial-status.html';
+                };
+
+                document.getElementById('deviceStatus').textContent = 'Trial Active';
+                document.getElementById('downloadStatus').textContent = trialData.botDownloaded ? 'Downloaded' : 'Available';
+
+                const checkbox = document.getElementById('riskAcknowledge');
+                if (checkbox) {
+                    checkbox.checked = true;
+                    checkbox.disabled = true;
+                }
+
+                showAlert('You have already claimed your trial. Visit trial status page.', 'success');
+            }
+
+            // Add hover effects to horizontal steps
+            const horizontalSteps = document.querySelectorAll('.horizontal-step');
+            horizontalSteps.forEach(step => {
+                step.addEventListener('mouseenter', () => {
+                    const number = step.querySelector('.horizontal-step-number');
+                    const icon = step.querySelector('.horizontal-step-icon');
+                    number.style.transform = 'scale(1.15)';
+                    icon.style.transform = 'translateY(-8px)';
+                });
+
+                step.addEventListener('mouseleave', () => {
+                    const number = step.querySelector('.horizontal-step-number');
+                    const icon = step.querySelector('.horizontal-step-icon');
+                    number.style.transform = 'scale(1)';
+                    icon.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Initialize with fade-in
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>

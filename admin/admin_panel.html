@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - nayTrade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --success: #4cc9f0;
+            --danger: #ef233c;
+            --warning: #f72585;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --border: #dee2e6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .admin-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 1400px;
+            overflow: hidden;
+            min-height: 80vh;
+        }
+
+        /* Header */
+        .admin-header {
+            background: var(--dark);
+            color: white;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-title i {
+            font-size: 2rem;
+            color: var(--success);
+        }
+
+        .header-title h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .admin-controls input {
+            padding: 10px 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            width: 200px;
+        }
+
+        .admin-controls input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d90429;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Main Content */
+        .admin-main {
+            padding: 30px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border-top: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card.users {
+            border-top-color: #4cc9f0;
+        }
+
+        .stat-card.devices {
+            border-top-color: #7209b7;
+        }
+
+        .stat-card.claimed {
+            border-top-color: #2ecc71;
+        }
+
+        .stat-card.unclaimed {
+            border-top-color: #e74c3c;
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Search & Filter */
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Tables */
+        .admin-section {
+            background: white;
+            padding: 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: var(--light);
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-info {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .admin-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .admin-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .device-id {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #666;
+            display: inline-block;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+
+        .device-id:hover {
+            background: #e9ecef;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 100%;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .modal-message {
+            margin-bottom: 25px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .login-card h2 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .login-card p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Auto Delete Settings */
+        .auto-delete-settings {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .setting-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .setting-item label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .setting-item select {
+            padding: 10px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Claim Actions */
+        .claim-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        /* Database Sync Status */
+        .sync-status {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sync-status-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .admin-controls {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .admin-controls input {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-filter {
+                flex-direction: column;
+            }
+
+            .admin-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .sync-status {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h2>Admin Login</h2>
+            <p>Enter credentials to access admin panel</p>
+            <input type="text" id="adminUsername" class="login-input" placeholder="Username">
+            <input type="password" id="adminPassword" class="login-input" placeholder="Password">
+            <button onclick="loginAdmin()" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: var(--gray);">
+                <i class="fas fa-info-circle"></i> Admin access only
+            </p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" style="display: none;">
+        <div class="admin-container">
+            <!-- Header -->
+            <div class="admin-header">
+                <div class="header-title">
+                    <i class="fas fa-cogs"></i>
+                    <h1>nayTrade Device Admin</h1>
+                </div>
+                <div class="admin-controls">
+                    <input type="text" class="search-box" id="globalSearch" placeholder="Search devices or emails..."
+                        onkeyup="globalSearch(this.value)">
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-warning" onclick="debugAllData()" title="Debug Data">
+                            <i class="fas fa-bug"></i> Debug
+                        </button>
+                        <button class="btn btn-primary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn btn-danger" onclick="logoutAdmin()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="admin-main">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card users">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-value" id="statUsers">0</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card devices">
+                        <div class="stat-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="stat-value" id="statDevices">0</div>
+                        <div class="stat-label">Registered Devices</div>
+                    </div>
+                    <div class="stat-card claimed">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-value" id="statClaimed">0</div>
+                        <div class="stat-label">File Claimed</div>
+                    </div>
+                    <div class="stat-card unclaimed">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-value" id="statUnclaimed">0</div>
+                        <div class="stat-label">Not Claimed</div>
+                    </div>
+                </div>
+
+                <!-- Auto Delete Settings -->
+                <div class="auto-delete-settings">
+                    <h3 class="section-title">
+                        <i class="fas fa-clock"></i> Auto Delete Settings
+                    </h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label for="autoDeleteHours">Auto Delete After (Hours)</label>
+                            <select id="autoDeleteHours" onchange="updateAutoDeleteSettings()">
+                                <option value="1">1 Hour</option>
+                                <option value="6">6 Hours</option>
+                                <option value="12" selected>12 Hours</option>
+                                <option value="24">24 Hours</option>
+                                <option value="48">48 Hours</option>
+                                <option value="168">1 Week</option>
+                                <option value="0">Disable</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Next Auto Delete Check</label>
+                            <div id="nextAutoDelete" style="padding: 10px; background: white; border-radius: 8px;">
+                                Loading...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search & Filter -->
+                <div class="search-filter">
+                    <input type="text" class="search-box" id="searchBox" placeholder="Search by device ID or email..."
+                        onkeyup="handleSearch(event)">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+                        <button class="filter-btn" onclick="setFilter('claimed', this)">Claimed</button>
+                        <button class="filter-btn" onclick="setFilter('unclaimed', this)">Not Claimed</button>
+                    </div>
+                </div>
+
+                <!-- Devices Table -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-laptop"></i> Registered Devices
+                            <span class="badge badge-info" id="deviceCount">0</span>
+                        </h3>
+                        <div>
+                            <button class="btn btn-danger" onclick="deleteAllDevices()" style="padding: 8px 16px;">
+                                <i class="fas fa-trash"></i> Delete All
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table" id="devicesTable">
+                            <thead>
+                                <tr>
+                                    <th>Device ID</th>
+                                    <th>Email</th>
+                                    <th>Full Name</th>
+                                    <th>Country</th>
+                                    <th>File Claim Status</th>
+                                    <th>Claim Date</th>
+                                    <th>Registration Date</th>
+                                    <th>Device Verified</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="devicesTableBody">
+                                <!-- Devices will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Modal -->
+    <div class="modal-overlay" id="actionModal">
+        <div class="modal-content">
+            <h3 class="modal-title" id="modalTitle">Confirm Action</h3>
+            <div class="modal-message" id="modalMessage"></div>
+            <div class="modal-actions">
+                <button class="btn btn-danger" onclick="confirmAction()" id="confirmBtn">
+                    <i class="fas fa-check"></i> Confirm
+                </button>
+                <button class="btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Admin Configuration
+        let adminLoggedIn = false;
+        let currentData = null;
+        let currentAction = null;
+        let autoDeleteInterval = null;
+        let autoDeleteHours = 12;
+        let currentFilter = 'all';
+
+        // Initialize Toastr
+        toastr.options = {
+            "closeButton": true,
+            "debug": false,
+            "newestOnTop": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": true,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "3000",
+            "extendedTimeOut": "1000"
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            checkAdminSession();
+            loadAutoDeleteSettings();
+            startAutoDeleteCheck();
+
+            // Debug data
+            setTimeout(debugAllData, 1500);
+        });
+
+        function loginAdmin() {
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+
+            if (username && password) {
+                adminLoggedIn = true;
+                localStorage.setItem('nayTrade_admin', 'true');
+
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+
+                toastr.success('Welcome to Admin Panel');
+                loadDashboard();
+
+                // Auto-refresh every 10 seconds
+                setInterval(loadDashboard, 10000);
+            } else {
+                toastr.error('Please enter username and password');
+                document.getElementById('adminUsername').style.borderColor = 'var(--danger)';
+                document.getElementById('adminPassword').style.borderColor = 'var(--danger)';
+            }
+        }
+
+        function logoutAdmin() {
+            adminLoggedIn = false;
+            localStorage.removeItem('nayTrade_admin');
+            location.reload();
+        }
+
+        function checkAdminSession() {
+            const isAdmin = localStorage.getItem('nayTrade_admin') === 'true';
+            if (isAdmin) {
+                adminLoggedIn = true;
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                loadDashboard();
+                setInterval(loadDashboard, 10000);
+            }
+        }
+
+        // SIMPLE DASHBOARD FUNCTIONS - DIPERBAIKI LEBIH LENGKAP
+        function loadDashboard() {
+            if (!adminLoggedIn) return;
+
+            console.log('Loading dashboard data...');
+
+            let allDevices = [];
+            let userMap = new Map(); // Untuk track unique users
+            let trialDataMap = new Map(); // Untuk track trial data
+
+            // ===== 1. COLLECT DATA FROM MULTIPLE SOURCES =====
+
+            // 1A. Dapatkan semua kunci localStorage yang mengandung 'nayTrade'
+            const allStorageKeys = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.includes('nayTrade')) {
+                    allStorageKeys.push(key);
+                }
+            }
+
+            console.log('Found localStorage keys:', allStorageKeys);
+
+            // 1B. Collect user data dari berbagai sumber
+            const userDataList = [];
+
+            // Dari register.html
+            const userEmail = localStorage.getItem('nayTrade_user_email');
+            const userName = localStorage.getItem('nayTrade_user_name');
+            const userCountry = localStorage.getItem('nayTrade_user_country');
+            const regDate = localStorage.getItem('nayTrade_registration_date');
+
+            if (userEmail) {
+                userDataList.push({
+                    email: userEmail,
+                    name: userName || 'Not Set',
+                    country: userCountry || 'Not Set',
+                    registeredAt: regDate || new Date().toISOString(),
+                    source: 'User Registration'
+                });
+                userMap.set(userEmail, true);
+            }
+
+            // Dari user_list (login system)
+            const userList = JSON.parse(localStorage.getItem('nayTrade_user_list') || '{}');
+            for (const email in userList) {
+                const userData = userList[email];
+                userDataList.push({
+                    email: email,
+                    name: userData.name || 'Not Set',
+                    country: userData.country || 'Not Set',
+                    registeredAt: userData.registeredAt || new Date().toISOString(),
+                    source: 'User List'
+                });
+                userMap.set(email, true);
+            }
+
+            // 1C. Collect device data dari berbagai sumber
+            const deviceDataList = [];
+
+            // Dari device-verify.html
+            const registeredDevices = JSON.parse(localStorage.getItem('nayTrade_registered_devices') || '{}');
+            for (const deviceId in registeredDevices) {
+                const deviceData = registeredDevices[deviceId];
+                deviceDataList.push({
+                    id: deviceId,
+                    email: deviceData.userEmail || 'unknown@example.com',
+                    deviceVerified: true,
+                    registeredAt: deviceData.registeredAt || new Date().toISOString(),
+                    source: 'Device Verification'
+                });
+
+                if (deviceData.userEmail) {
+                    userMap.set(deviceData.userEmail, true);
+                }
+            }
+
+            // Dari session (login.html)
+            const sessionEmail = localStorage.getItem('nayTrade_user_email');
+            const sessionName = localStorage.getItem('nayTrade_user_name');
+
+            // 1D. Collect trial data dari trial-status.html
+            const trialData = JSON.parse(localStorage.getItem('nayTrade_trialData') || '{}');
+
+            if (Object.keys(trialData).length > 0) {
+                console.log('Trial data found:', trialData);
+
+                if (trialData.userEmail) {
+                    trialDataMap.set(trialData.userEmail, trialData);
+                }
+                if (trialData.deviceId) {
+                    // Link trial data ke device
+                    deviceDataList.forEach(device => {
+                        if (device.id === trialData.deviceId) {
+                            device.trialData = trialData;
+                        }
+                    });
+                }
+            }
+
+            // ===== 2. MERGE ALL DATA =====
+
+            // 2A. Gabungkan user data dan device data
+            userDataList.forEach(user => {
+                // Cari device untuk user ini
+                let userDevice = null;
+                deviceDataList.forEach(device => {
+                    if (device.email === user.email) {
+                        userDevice = device;
+                    }
+                });
+
+                // Cari trial data untuk user ini
+                const userTrialData = trialDataMap.get(user.email) || trialData;
+
+                // Tentukan device ID
+                let deviceId = 'N/A';
+                if (userDevice) {
+                    deviceId = userDevice.id;
+                } else if (userTrialData.deviceId) {
+                    deviceId = userTrialData.deviceId;
+                } else {
+                    // Generate dari email
+                    deviceId = `USER-${user.email.substring(0, 8)}_${Date.now().toString().slice(-6)}`;
+                }
+
+                // Tentukan claim status
+                let isClaimed = false;
+                let claimDate = null;
+                if (userTrialData && userTrialData.claimed) {
+                    isClaimed = userTrialData.claimed;
+                    claimDate = userTrialData.claimedAt || userTrialData.trialStarted;
+                }
+
+                // Tentukan device verification status
+                let deviceVerified = false;
+                if (userDevice) {
+                    deviceVerified = userDevice.deviceVerified || false;
+                } else {
+                    // Check dari localStorage langsung
+                    deviceVerified = localStorage.getItem('nayTrade_device_verified') === 'true';
+                }
+
+                // Add to allDevices
+                allDevices.push({
+                    id: deviceId,
+                    email: user.email,
+                    name: user.name,
+                    country: user.country,
+                    isClaimed: isClaimed,
+                    claimDate: claimDate,
+                    registeredAt: user.registeredAt,
+                    deviceVerified: deviceVerified,
+                    source: user.source,
+                    trialData: userTrialData || null
+                });
+            });
+
+            // 2B. Tambahkan devices yang tidak memiliki user data
+            deviceDataList.forEach(device => {
+                // Check jika device sudah ada di allDevices
+                const existingDevice = allDevices.find(d => d.id === device.id);
+
+                if (!existingDevice) {
+                    // Check if this device has a user email
+                    if (device.email && device.email !== 'unknown@example.com') {
+                        // Add as new device with minimal user info
+                        const userTrialData = trialDataMap.get(device.email) || trialData;
+
+                        allDevices.push({
+                            id: device.id,
+                            email: device.email,
+                            name: 'Device Only (No User Info)',
+                            country: 'Not Set',
+                            isClaimed: userTrialData ? (userTrialData.claimed || false) : false,
+                            claimDate: userTrialData ? (userTrialData.claimedAt || userTrialData.trialStarted) : null,
+                            registeredAt: device.registeredAt,
+                            deviceVerified: device.deviceVerified,
+                            source: device.source,
+                            trialData: userTrialData || null
+                        });
+
+                        if (device.email) {
+                            userMap.set(device.email, true);
+                        }
+                    }
+                }
+            });
+
+            // 2C. Handle trial data yang tidak ter-link ke user/device
+            if (Object.keys(trialData).length > 0) {
+                const trialUserEmail = trialData.userEmail;
+                const trialDeviceId = trialData.deviceId;
+
+                // Jika ada trial data tapi tidak ada di allDevices
+                if (trialUserEmail && !allDevices.some(d => d.email === trialUserEmail)) {
+                    // Create entry from trial data only
+                    allDevices.push({
+                        id: trialDeviceId || `TRIAL-${trialUserEmail.substring(0, 8)}`,
+                        email: trialUserEmail,
+                        name: 'From Trial Data',
+                        country: 'Not Set',
+                        isClaimed: trialData.claimed || false,
+                        claimDate: trialData.claimedAt || trialData.trialStarted,
+                        registeredAt: trialData.trialStarted || new Date().toISOString(),
+                        deviceVerified: false,
+                        source: 'Trial Data',
+                        trialData: trialData
+                    });
+
+                    userMap.set(trialUserEmail, true);
+                }
+            }
+
+            // ===== 3. CALCULATE STATISTICS =====
+
+            console.log('Total devices found:', allDevices.length);
+            console.log('All devices data:', allDevices);
+
+            const claimedDevices = allDevices.filter(d => d.isClaimed).length;
+            const unclaimedDevices = allDevices.length - claimedDevices;
+            const uniqueUsers = userMap.size;
+            const totalDevices = allDevices.length;
+
+            // Update stats
+            const stats = {
+                totalUsers: Math.max(uniqueUsers, allDevices.length), // Ambil yang terbesar
+                totalDevices: totalDevices,
+                claimedDevices: claimedDevices,
+                unclaimedDevices: unclaimedDevices
+            };
+
+            console.log('Final stats:', stats);
+
+            currentData = {
+                devices: allDevices,
+                stats: stats
+            };
+
+            updateStats();
+            renderTables();
+        }
+
+        function updateStats() {
+            if (!currentData) return;
+
+            // Update stat cards
+            document.getElementById('statUsers').textContent = currentData.stats.totalUsers;
+            document.getElementById('statDevices').textContent = currentData.stats.totalDevices;
+            document.getElementById('statClaimed').textContent = currentData.stats.claimedDevices;
+            document.getElementById('statUnclaimed').textContent = currentData.stats.unclaimedDevices;
+            document.getElementById('deviceCount').textContent = currentData.devices.length;
+
+            // Show notification jika data ditemukan
+            if (currentData.devices.length > 0) {
+                console.log(`Loaded ${currentData.devices.length} devices successfully`);
+            } else {
+                console.warn('No devices found. Make sure users have registered in the main application.');
+            }
+        }
+
+        function renderTables() {
+            if (!currentData) return;
+
+            // Filter devices based on current filter
+            let filteredDevices = currentData.devices;
+            switch (currentFilter) {
+                case 'claimed':
+                    filteredDevices = currentData.devices.filter(d => d.isClaimed);
+                    break;
+                case 'unclaimed':
+                    filteredDevices = currentData.devices.filter(d => !d.isClaimed);
+                    break;
+                case 'all':
+                default:
+                    filteredDevices = currentData.devices;
+                    break;
+            }
+
+            renderDevicesTable(filteredDevices);
+        }
+
+        function renderDevicesTable(devices) {
+            const tableBody = document.getElementById('devicesTableBody');
+            if (!tableBody) return;
+
+            if (devices.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 40px; color: var(--gray);">
+                            <i class="fas fa-laptop" style="font-size: 48px; margin-bottom: 20px; opacity: 0.3;"></i>
+                            <div>No devices found</div>
+                            <small style="display: block; margin-top: 10px;">
+                                Make sure users have completed these steps:<br>
+                                1. Registered at register.html<br>
+                                2. Logged in at login.html<br>
+                                3. Verified device at device-verify.html<br>
+                                4. Claimed trial at dashboard.html
+                            </small>
+                            <button onclick="debugAllData()" class="btn btn-warning" style="margin-top: 15px;">
+                                <i class="fas fa-bug"></i> Debug Data
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            let html = '';
+            devices.forEach(device => {
+                // Format registration date
+                let formattedRegDate = 'N/A';
+                try {
+                    if (device.registeredAt) {
+                        const regDate = new Date(device.registeredAt);
+                        formattedRegDate = regDate.toLocaleDateString() + ' ' + regDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    }
+                } catch (e) {
+                    formattedRegDate = device.registeredAt || 'N/A';
+                }
+
+                // Claim status dengan info trial
+                let claimStatusBadge = 'badge-error';
+                let claimStatusText = 'Not Claimed';
+                let claimDateText = 'N/A';
+                let trialInfo = '';
+
+                if (device.isClaimed) {
+                    claimStatusBadge = 'badge-success';
+                    claimStatusText = 'Claimed';
+
+                    if (device.claimDate) {
+                        try {
+                            const claimDate = new Date(device.claimDate);
+                            claimDateText = claimDate.toLocaleDateString() + ' ' + claimDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        } catch (e) {
+                            claimDateText = device.claimDate;
+                        }
+                    }
+
+                    // Add trial info jika ada
+                    if (device.trialData && device.trialData.trialStarted) {
+                        try {
+                            const trialStart = new Date(device.trialData.trialStarted);
+                            trialInfo = `<br><small style="color: var(--success);">Trial started: ${trialStart.toLocaleDateString()}</small>`;
+                        } catch (e) {
+                            trialInfo = `<br><small style="color: var(--success);">Trial active</small>`;
+                        }
+                    }
+                }
+
+                // Device verification status
+                let deviceVerifiedBadge = device.deviceVerified ? 'badge-success' : 'badge-error';
+                let deviceVerifiedText = device.deviceVerified ? 'Verified' : 'Not Verified';
+
+                html += `
+                    <tr>
+                        <td>
+                            <span class="device-id" title="${device.id}" onclick="copyToClipboard('${device.id}')">
+                                ${device.id}
+                            </span>
+                            <br><small style="color: var(--gray); font-size: 0.8rem;">${device.source}</small>
+                        </td>
+                        <td><strong>${device.email}</strong></td>
+                        <td>${device.name}</td>
+                        <td>${device.country}</td>
+                        <td>
+                            <span class="badge ${claimStatusBadge}">${claimStatusText}</span>
+                            ${trialInfo}
+                        </td>
+                        <td>${claimDateText}</td>
+                        <td>${formattedRegDate}</td>
+                        <td>
+                            <span class="badge ${deviceVerifiedBadge}">${deviceVerifiedText}</span>
+                        </td>
+                        <td>
+                            <div class="claim-actions">
+                                ${!device.isClaimed ?
+                        `<button class="btn btn-success btn-small" onclick="markAsClaimed('${device.id}', '${device.email}')">
+                                        <i class="fas fa-check"></i> Mark Claimed
+                                    </button>` :
+                        `<button class="btn btn-warning btn-small" onclick="markAsUnclaimed('${device.id}', '${device.email}')">
+                                        <i class="fas fa-times"></i> Unclaim
+                                    </button>`
+                    }
+                                <button class="btn btn-danger btn-small" onclick="deleteSingleDevice('${device.id}', '${device.email}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableBody.innerHTML = html;
+        }
+
+        // DEVICE MANAGEMENT FUNCTIONS
+        function markAsClaimed(deviceId, email) {
+            showModal(
+                'Mark as Claimed',
+                `Mark device <code>${deviceId}</code> for user <strong>${email}</strong> as "File Claimed"?`,
+                () => {
+                    // Update trial data
+                    const trialData = JSON.parse(localStorage.getItem('nayTrade_trialData') || '{}');
+                    trialData.claimed = true;
+                    trialData.claimedAt = new Date().toISOString();
+                    trialData.userEmail = email;
+                    trialData.deviceId = deviceId;
+                    localStorage.setItem('nayTrade_trialData', JSON.stringify(trialData));
+
+                    // Update registered devices
+                    const registeredDevices = JSON.parse(localStorage.getItem('nayTrade_registered_devices') || '{}');
+                    if (registeredDevices[deviceId]) {
+                        registeredDevices[deviceId].claimed = true;
+                        registeredDevices[deviceId].claimDate = new Date().toISOString();
+                        localStorage.setItem('nayTrade_registered_devices', JSON.stringify(registeredDevices));
+                    } else {
+                        // Create new device entry if it doesn't exist
+                        registeredDevices[deviceId] = {
+                            userEmail: email,
+                            claimed: true,
+                            claimDate: new Date().toISOString(),
+                            registeredAt: new Date().toISOString()
+                        };
+                        localStorage.setItem('nayTrade_registered_devices', JSON.stringify(registeredDevices));
+                    }
+
+                    toastr.success('Device marked as claimed successfully');
+                    loadDashboard();
+                }
+            );
+        }
+
+        function markAsUnclaimed(deviceId, email) {
+            showModal(
+                'Mark as Unclaimed',
+                `Mark device <code>${deviceId}</code> for user <strong>${email}</strong> as "Not Claimed"?`,
+                () => {
+                    // Update trial data
+                    const trialData = JSON.parse(localStorage.getItem('nayTrade_trialData') || '{}');
+                    if (trialData.userEmail === email || trialData.deviceId === deviceId) {
+                        trialData.claimed = false;
+                        delete trialData.claimedAt;
+                        localStorage.setItem('nayTrade_trialData', JSON.stringify(trialData));
+                    }
+
+                    // Update registered devices
+                    const registeredDevices = JSON.parse(localStorage.getItem('nayTrade_registered_devices') || '{}');
+                    if (registeredDevices[deviceId]) {
+                        registeredDevices[deviceId].claimed = false;
+                        delete registeredDevices[deviceId].claimDate;
+                        localStorage.setItem('nayTrade_registered_devices', JSON.stringify(registeredDevices));
+                    }
+
+                    toastr.success('Device marked as unclaimed successfully');
+                    loadDashboard();
+                }
+            );
+        }
+
+        function deleteSingleDevice(deviceId, email) {
+            showModal(
+                'Delete Device',
+                `Delete device <code>${deviceId}</code> for user <strong>${email}</strong>?<br><br>This will permanently remove all device data.`,
+                () => {
+                    // HAPUS SEMUA DATA TERKAIT DEVICE INI
+
+                    // 1. Hapus dari registered_devices
+                    const registeredDevices = JSON.parse(localStorage.getItem('nayTrade_registered_devices') || '{}');
+                    delete registeredDevices[deviceId];
+                    localStorage.setItem('nayTrade_registered_devices', JSON.stringify(registeredDevices));
+
+                    // 2. Hapus trial data jika terkait dengan device ini
+                    const trialData = JSON.parse(localStorage.getItem('nayTrade_trialData') || '{}');
+                    if (trialData.deviceId === deviceId || trialData.userEmail === email) {
+                        localStorage.removeItem('nayTrade_trialData');
+                    }
+
+                    // 3. Hapus device verification jika terkait
+                    if (localStorage.getItem('nayTrade_current_device') === deviceId) {
+                        localStorage.removeItem('nayTrade_current_device');
+                    }
+
+                    if (localStorage.getItem('nayTrade_device_id') === deviceId) {
+                        localStorage.removeItem('nayTrade_device_id');
+                    }
+
+                    // 4. Reset device_verified jika ini adalah device yang sedang aktif
+                    if (localStorage.getItem('nayTrade_user_email') === email) {
+                        localStorage.setItem('nayTrade_device_verified', 'false');
+                    }
+
+                    // 5. Hapus dari user_list jika hanya device ini yang terdaftar
+                    const userList = JSON.parse(localStorage.getItem('nayTrade_user_list') || '{}');
+                    if (userList[email]) {
+                        // Optionally, you could mark that device is no longer verified
+                        // But keep user data
+                    }
+
+                    toastr.success('Device deleted successfully');
+
+                    // Refresh data setelah delete
+                    setTimeout(() => {
+                        loadDashboard();
+                    }, 100);
+                }
+            );
+        }
+
+        function deleteAllDevices() {
+            showModal(
+                'Delete All Devices',
+                '⚠️ WARNING: This will delete ALL device registrations!<br><br>' +
+                '• All registered devices will be removed<br>' +
+                '• All trial data will be cleared<br>' +
+                '• Users will need to re-verify devices<br>' +
+                '• This action cannot be undone!',
+                () => {
+                    // HAPUS SEMUA DATA DEVICE
+
+                    // 1. Hapus registered devices
+                    localStorage.removeItem('nayTrade_registered_devices');
+
+                    // 2. Hapus trial data
+                    localStorage.removeItem('nayTrade_trialData');
+
+                    // 3. Hapus device verification untuk semua user
+                    localStorage.removeItem('nayTrade_device_verified');
+                    localStorage.removeItem('nayTrade_current_device');
+                    localStorage.removeItem('nayTrade_device_id');
+
+                    // 4. Reset device_verified untuk user yang sedang login (jika ada)
+                    const userEmail = localStorage.getItem('nayTrade_user_email');
+                    if (userEmail) {
+                        localStorage.setItem('nayTrade_device_verified', 'false');
+                    }
+
+                    // 5. Update user_list untuk menghapus status device
+                    const userList = JSON.parse(localStorage.getItem('nayTrade_user_list') || '{}');
+                    for (let email in userList) {
+                        if (userList[email].deviceId) {
+                            delete userList[email].deviceId;
+                        }
+                    }
+                    localStorage.setItem('nayTrade_user_list', JSON.stringify(userList));
+
+                    toastr.success('All devices deleted. Users can now register new devices.');
+
+                    // Refresh data setelah delete
+                    setTimeout(() => {
+                        loadDashboard();
+                    }, 100);
+                }
+            );
+        }
+
+        // AUTO DELETE FUNCTIONS
+        function loadAutoDeleteSettings() {
+            const savedHours = localStorage.getItem('nayTrade_autoDeleteHours');
+            if (savedHours) {
+                autoDeleteHours = parseInt(savedHours);
+                document.getElementById('autoDeleteHours').value = savedHours;
+            }
+            updateNextAutoDeleteDisplay();
+        }
+
+        function updateAutoDeleteSettings() {
+            autoDeleteHours = parseInt(document.getElementById('autoDeleteHours').value);
+            localStorage.setItem('nayTrade_autoDeleteHours', autoDeleteHours);
+
+            if (autoDeleteHours === 0) {
+                toastr.info('Auto delete disabled');
+            } else {
+                toastr.success(`Auto delete set to ${autoDeleteHours} hours`);
+            }
+
+            updateNextAutoDeleteDisplay();
+        }
+
+        function startAutoDeleteCheck() {
+            if (autoDeleteInterval) {
+                clearInterval(autoDeleteInterval);
+            }
+
+            // Check every minute
+            autoDeleteInterval = setInterval(() => {
+                if (autoDeleteHours > 0) {
+                    checkAndDeleteOldDevices();
+                }
+            }, 60000);
+
+            // Initial check
+            checkAndDeleteOldDevices();
+        }
+
+        function checkAndDeleteOldDevices() {
+            if (!adminLoggedIn || autoDeleteHours <= 0) return;
+
+            const now = new Date().getTime();
+            const hoursInMs = autoDeleteHours * 60 * 60 * 1000;
+            let deletedCount = 0;
+
+            const registeredDevices = JSON.parse(localStorage.getItem('nayTrade_registered_devices') || '{}');
+            const trialData = JSON.parse(localStorage.getItem('nayTrade_trialData') || '{}');
+
+            // Check registered devices
+            for (const deviceId in registeredDevices) {
+                const device = registeredDevices[deviceId];
+                if (device.registeredAt) {
+                    try {
+                        const regTime = new Date(device.registeredAt).getTime();
+                        if (now - regTime > hoursInMs) {
+                            delete registeredDevices[deviceId];
+                            deletedCount++;
+
+                            // Also delete related trial data
+                            if (trialData.deviceId === deviceId) {
+                                localStorage.removeItem('nayTrade_trialData');
+                            }
+                        }
+                    } catch (e) {
+                        console.error('Error processing device date:', e);
+                    }
+                }
+            }
+
+            if (deletedCount > 0) {
+                localStorage.setItem('nayTrade_registered_devices', JSON.stringify(registeredDevices));
+                toastr.info(`Auto delete: ${deletedCount} old devices removed`);
+                loadDashboard();
+            }
+
+            updateNextAutoDeleteDisplay();
+        }
+
+        function updateNextAutoDeleteDisplay() {
+            if (autoDeleteHours === 0) {
+                document.getElementById('nextAutoDelete').innerHTML =
+                    '<span style="color: var(--danger);">Auto delete disabled</span>';
+                return;
+            }
+
+            const nextCheck = new Date(Date.now() + 60000);
+            document.getElementById('nextAutoDelete').innerHTML =
+                `Next check: ${nextCheck.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}<br>
+                <small>Devices older than ${autoDeleteHours} hour${autoDeleteHours > 1 ? 's' : ''} will be auto-deleted</small>`;
+        }
+
+        // HELPER FUNCTIONS
+        function showModal(title, message, confirmCallback) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').innerHTML = message;
+            currentAction = confirmCallback;
+            document.getElementById('actionModal').style.display = 'flex';
+        }
+
+        function confirmAction() {
+            if (currentAction) {
+                currentAction();
+            }
+            closeModal();
+        }
+
+        function closeModal() {
+            document.getElementById('actionModal').style.display = 'none';
+            currentAction = null;
+        }
+
+        function setFilter(filter, element) {
+            currentFilter = filter;
+
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (element) {
+                element.classList.add('active');
+            }
+
+            renderTables();
+        }
+
+        function globalSearch(query) {
+            if (!currentData) return;
+
+            const searchTerm = query.toLowerCase().trim();
+            if (searchTerm === '') {
+                renderTables();
+                return;
+            }
+
+            const filteredDevices = currentData.devices.filter(device =>
+                device.id.toLowerCase().includes(searchTerm) ||
+                device.email.toLowerCase().includes(searchTerm) ||
+                (device.name && device.name.toLowerCase().includes(searchTerm)) ||
+                (device.country && device.country.toLowerCase().includes(searchTerm))
+            );
+
+            renderDevicesTable(filteredDevices);
+        }
+
+        function handleSearch(event) {
+            if (event.key === 'Enter') {
+                globalSearch(event.target.value);
+            }
+        }
+
+        function refreshData() {
+            loadDashboard();
+            toastr.info('Data refreshed');
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                toastr.success('Copied to clipboard');
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                toastr.error('Failed to copy');
+            });
+        }
+
+        // Debug function dengan detail lebih lengkap
+        function debugAllData() {
+            console.log('=== FULL DATA DEBUG ===');
+
+            // 1. Tampilkan semua localStorage keys
+            console.log('All localStorage keys with nayTrade:');
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.includes('nayTrade')) {
+                    try {
+                        const value = localStorage.getItem(key);
+                        const parsed = JSON.parse(value);
+                        console.log(`${key}:`, parsed);
+                    } catch (e) {
+                        console.log(`${key}:`, localStorage.getItem(key));
+                    }
+                }
+            }
+
+            // 2. Check specific keys yang penting
+            const importantKeys = [
+                'nayTrade_user_email',
+                'nayTrade_user_name',
+                'nayTrade_user_country',
+                'nayTrade_registration_date',
+                'nayTrade_device_verified',
+                'nayTrade_current_device',
+                'nayTrade_device_id',
+                'nayTrade_trialData',
+                'nayTrade_registered_devices',
+                'nayTrade_user_list',
+                'nayTrade_session_token'
+            ];
+
+            console.log('Important keys check:');
+            importantKeys.forEach(key => {
+                const value = localStorage.getItem(key);
+                console.log(`${key}:`, value ? value : 'NOT FOUND');
+            });
+
+            console.log('==========================');
+
+            // Show toast notification
+            toastr.info('Debug data logged to console (F12)');
+        }
+
+        // Debug function to view localStorage
+        function debugLocalStorage() {
+            console.log('=== LOCALSTORAGE DEBUG ===');
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.includes('nayTrade')) {
+                    console.log(key + ':', localStorage.getItem(key));
+                }
+            }
+            console.log('==========================');
+        }
+
+        // Call debug on load for troubleshooting
+        setTimeout(debugLocalStorage, 1000);
+    </script>
+</body>
+
+</html>
